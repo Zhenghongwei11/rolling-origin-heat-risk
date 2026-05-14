@@ -1,0 +1,3 @@
+outcome	age_group	horizon_weeks	split_scheme	metric	value	ci_lower	ci_upper	model	n_pred_weeks	bootstrap	block_length
+X30_rate_per_100000	65plus	1	rolling_origin_exclude_last_8w	mae	0.01185305479177502			ridge	484	moving_block	14
+X30_rate_per_100000	65plus	1	rolling_origin_exclude_last_8w	mae	0.011407869030030158			seasonal_baseline_harmonic	484	moving_block	14

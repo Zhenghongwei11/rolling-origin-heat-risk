@@ -1,0 +1,4 @@
+dataset_id	url	version_or_build	checksum	note
+NOAA_GHCN_Daily	https://www.ncei.noaa.gov/access/services/data/v1	1999-01-01:2024-12-31	cdacb75bc6482f3df513a91707a3624f094a17edd84e96bd5d5b29d7945a40f5	Daily-summaries 1999-2020
+CDC_WONDER_X30	https://wonder.cdc.gov/	CDC_WONDER_X30	70006cd20674671a19cb977af8fffdf302ac6d9fa6a6824696663a37cded8fe6	X30 weekly 65+ mortality
+NWS_Storm_Events	https://www.ncdc.noaa.gov/stormevents/	planned_integration	NA	Will be integrated as separate fetch module

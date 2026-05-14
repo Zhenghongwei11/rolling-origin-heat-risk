@@ -1,0 +1,4 @@
+claim_id	dataset_id	outcome	model	effect_type	effect	ci_lower	ci_upper	pvalue	fdr	n
+C1	NOAA_climate_proxy	X30_rate_per_100000	ridge	h1_mae_improvement	-0.0004149561478850183	-0.0013907134387243956	0.00014520433527330642			492
+C1	NOAA_climate_proxy	X30_rate_per_100000	ridge	h2_mae_improvement	-0.0004472043109698619	-0.0012273114703656716	7.439463246288032e-05			466
+C1	NOAA_climate_proxy	X30_rate_per_100000	ridge	h3_mae_improvement	-0.00018243159662681432	-0.0008709769664618549	0.00043634324603960075			440

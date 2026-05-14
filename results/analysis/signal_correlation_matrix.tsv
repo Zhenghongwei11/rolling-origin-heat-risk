@@ -1,0 +1,7 @@
+signal_a	signal_b	pearson_r	spearman_r
+heat_index_pwmean	non_cooling_nights_pw	0.7284201271945612	0.795807886095735
+heat_index_pwmean	nws_advisory_days_pw	0.6747915132117991	0.749649043037961
+cdd90_pw	heat_index_pwmean	0.8228044186846829	0.8484763306830532
+cdd90_pw	non_cooling_nights_pw	0.7660449626423733	0.7606583767783797
+cdd90_pw	nws_advisory_days_pw	0.7197931282075716	0.752553534295076
+non_cooling_nights_pw	nws_advisory_days_pw	0.6534368398822196	0.668308310375577

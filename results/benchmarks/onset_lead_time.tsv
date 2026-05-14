@@ -1,0 +1,2 @@
+outcome	age_group	policy	threshold_type	threshold_value	median_lead_weeks	iqr_lead_weeks	n_events
+X30_rate_per_100000	65plus	health_risk	fixed_initial_window_quantile	90	334.0	306.0	13

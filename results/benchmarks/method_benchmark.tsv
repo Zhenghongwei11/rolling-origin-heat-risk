@@ -1,0 +1,7 @@
+method	metric	value
+ridge	h1_mae	0.011824445736260961
+seasonal_baseline_harmonic	h1_mae	0.01140948958837594
+ridge	h2_mae	0.012049753269715576
+seasonal_baseline_harmonic	h2_mae	0.011602548958745714
+ridge	h3_mae	0.01210528249506535
+seasonal_baseline_harmonic	h3_mae	0.011922850898438538

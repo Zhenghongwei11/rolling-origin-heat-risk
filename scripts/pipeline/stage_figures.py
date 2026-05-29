@@ -6,7 +6,6 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from reportlab.graphics import renderPDF, renderPM
 from svglib.svglib import svg2rlg
 
@@ -41,36 +40,14 @@ def emit_fig1_workflow_from_master() -> None:
     renderPM.drawToFile(drawing, "plots/publication/png/fig1_workflow.png", fmt="PNG", dpi=300)
 
 
-def _draw_box(ax: plt.Axes, x: float, y: float, w: float, h: float, text: str,
-              facecolor: str, edgecolor: str = "#34495E", fontsize: int = 10,
-              weight: str = "normal") -> None:
-    box = FancyBboxPatch(
-        (x, y), w, h,
-        boxstyle="round,pad=0.02,rounding_size=0.03",
-        linewidth=1.4,
-        facecolor=facecolor,
-        edgecolor=edgecolor,
-    )
-    ax.add_patch(box)
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center",
-            fontsize=fontsize, weight=weight, color="#17202A", wrap=True)
-
-
-def _draw_arrow(ax: plt.Axes, start: tuple[float, float], end: tuple[float, float]) -> None:
-    arrow = FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=12,
-                            linewidth=1.4, color="#566573")
-    ax.add_patch(arrow)
-
-
-def plot_fig2(analysis: pd.DataFrame, forecast_paired: pd.DataFrame) -> None:
-    # Fig1 is a mastered editorial schematic for consistent visual quality.
-    # Keep the signature stable; inputs are unused.
+def plot_fig1_workflow(analysis: pd.DataFrame, forecast_paired: pd.DataFrame) -> None:
+    # Fig1 is rendered from deterministic SVG for reproducible visual output.
     _ = analysis
     _ = forecast_paired
     emit_fig1_workflow_from_master()
 
 
-def plot_fig3(forecast_paired: pd.DataFrame) -> None:
+def plot_fig2_mae_improvement(forecast_paired: pd.DataFrame) -> None:
     d = forecast_paired.sort_values("horizon_weeks")
 
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
@@ -96,20 +73,20 @@ def plot_fig3(forecast_paired: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def plot_fig4(hardening: pd.DataFrame) -> None:
+def plot_fig3_comparator_sensitivity(comparator_sensitivity: pd.DataFrame) -> None:
     """
-    Fig3: Comparator hardening analysis. Shows whether the revised model checks
+    Fig3: Comparator sensitivity analysis. Shows whether the model checks
     support the manuscript's updated interpretation.
     """
     required = {"model", "horizon_weeks", "delta_vs_harmonic_baseline", "ci_lower", "ci_upper"}
-    missing = required - set(hardening.columns)
+    missing = required - set(comparator_sensitivity.columns)
     if missing:
         raise ValueError(
-            f"plot_fig4: hardening_comparators.tsv is missing required columns: {missing}. "
+            f"plot_fig3_comparator_sensitivity: results are missing required columns: {missing}. "
             "Re-run stage_analysis.py to regenerate the file."
         )
 
-    d = hardening.copy()
+    d = comparator_sensitivity.copy()
     d["horizon_weeks"] = d["horizon_weeks"].astype(int)
     d["delta_vs_harmonic_baseline"] = d["delta_vs_harmonic_baseline"].astype(float)
     d["ci_lower"] = d["ci_lower"].astype(float)
@@ -132,7 +109,7 @@ def plot_fig4(hardening: pd.DataFrame) -> None:
     ]
     d = d[d["model"].isin(ordered_models)].copy()
     if d.empty:
-        raise ValueError("plot_fig4: no recognized hardening comparator rows found.")
+        raise ValueError("plot_fig3_comparator_sensitivity: no recognized comparator rows found.")
 
     offsets = {1: -0.18, 2: 0.0, 3: 0.18}
     fig, ax = plt.subplots(figsize=(7.6, 4.5))
@@ -167,11 +144,11 @@ def plot_fig4(hardening: pd.DataFrame) -> None:
     ax.grid(axis="y", alpha=0.22)
 
     fig.tight_layout()
-    save_fig(fig, "fig3_hardening_comparators")
+    save_fig(fig, "fig3_comparator_sensitivity")
     plt.close(fig)
 
 
-def plot_fig5(expected_cost: pd.DataFrame) -> None:
+def plot_fig4_expected_cost(expected_cost: pd.DataFrame) -> None:
     """
     Fig4: Decision-utility summary (policy frontier) expressed as expected cost.
     Uses real pipeline output from results/benchmarks/expected_cost.tsv.
@@ -181,7 +158,7 @@ def plot_fig5(expected_cost: pd.DataFrame) -> None:
     missing = required - set(expected_cost.columns)
     if missing:
         raise ValueError(
-            f"plot_fig5: expected_cost.tsv is missing required columns: {missing}. "
+            f"plot_fig4_expected_cost: expected_cost.tsv is missing required columns: {missing}. "
             "Re-run stage_analysis.py to regenerate the file."
         )
 
@@ -189,12 +166,12 @@ def plot_fig5(expected_cost: pd.DataFrame) -> None:
     if "event_quantile" in d.columns:
         d = d[d["event_quantile"].astype(float) == 0.90].copy()
         if d.empty:
-            raise ValueError("plot_fig5: expected_cost.tsv contains event_quantile but has no rows at 0.90.")
+            raise ValueError("plot_fig4_expected_cost: expected_cost.tsv contains event_quantile but has no rows at 0.90.")
     d["cost_ratio"] = d["cost_ratio"].astype(int)
     d = d.sort_values(["policy", "cost_ratio"])
     policies = list(d["policy"].dropna().astype(str).unique())
     if not policies:
-        raise ValueError("plot_fig5: no policies found in expected_cost.tsv")
+        raise ValueError("plot_fig4_expected_cost: no policies found in expected_cost.tsv")
 
     # Treat cost ratios as ordered categories (equal spacing) for readability.
     ratios = sorted(d["cost_ratio"].unique().tolist())
@@ -327,25 +304,25 @@ def main() -> int:
     analysis_path = Path("results/analysis/analysis_table.tsv")
     paired_path = Path("results/benchmarks/forecast_eval_paired.tsv")
     cost_path = Path("results/benchmarks/expected_cost.tsv")
-    hardening_path = Path("results/benchmarks/hardening_comparators.tsv")
+    comparator_path = Path("results/benchmarks/comparator_sensitivity.tsv")
     if not analysis_path.exists() or not paired_path.exists():
         raise FileNotFoundError("Missing required analysis outputs for figure generation")
 
     analysis = pd.read_csv(analysis_path, sep="\t")
     forecast_paired = pd.read_csv(paired_path, sep="\t")
 
-    plot_fig2(analysis, forecast_paired)
-    plot_fig3(forecast_paired)
+    plot_fig1_workflow(analysis, forecast_paired)
+    plot_fig2_mae_improvement(forecast_paired)
 
-    if not hardening_path.exists():
-        raise FileNotFoundError(f"Hardening comparator file not found: {hardening_path}. Re-run stage_analysis.py.")
-    hardening = pd.read_csv(hardening_path, sep="\t")
-    plot_fig4(hardening)
+    if not comparator_path.exists():
+        raise FileNotFoundError(f"Comparator sensitivity file not found: {comparator_path}. Re-run stage_analysis.py.")
+    comparator_sensitivity = pd.read_csv(comparator_path, sep="\t")
+    plot_fig3_comparator_sensitivity(comparator_sensitivity)
 
     if not cost_path.exists():
         raise FileNotFoundError(f"Expected cost file not found: {cost_path}. Re-run stage_analysis.py.")
     expected_cost = pd.read_csv(cost_path, sep="\t")
-    plot_fig5(expected_cost)
+    plot_fig4_expected_cost(expected_cost)
     plot_figS1_station_weights()
     plot_figS2_expected_cost_threshold_sensitivity(expected_cost)
 
@@ -353,7 +330,7 @@ def main() -> int:
         "figure_panel\tscript_path\tanchor_tables\n"
         "Fig1\tscripts/pipeline/stage_figures.py\tplots/publication/svg/fig1_workflow.svg\n"
         "Fig2\tscripts/pipeline/stage_figures.py\tresults/benchmarks/forecast_eval_paired.tsv\n"
-        "Fig3\tscripts/pipeline/stage_figures.py\tresults/benchmarks/hardening_comparators.tsv\n"
+        "Fig3\tscripts/pipeline/stage_figures.py\tresults/benchmarks/comparator_sensitivity.tsv\n"
         "Fig4\tscripts/pipeline/stage_figures.py\tresults/benchmarks/expected_cost.tsv; results/benchmarks/policy_thresholds.tsv\n",
         encoding="utf-8",
     )

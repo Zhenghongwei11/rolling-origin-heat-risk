@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-"""
-Deterministic SVG generator for Figure 1 (workflow schematic).
-Updated: v3.4 Comparator Hardening Release.
-Fixes: Explicitly represents the post-review hardening analyses in the workflow.
-"""
+"""Deterministic SVG generator for Figure 1 (workflow schematic)."""
 
 from dataclasses import dataclass
 from html import escape
@@ -105,7 +101,7 @@ def build_svg() -> str:
             [
                 "Baseline: harmonic seasonality",
                 "Primary: ridge + climate signals",
-                "Hardening comparators:",
+                "Comparator analyses:",
                 "• AR seasonal ridge",
                 "• Poisson offset; quadratic DL",
                 "Mild regularization (prespecified)",
@@ -192,7 +188,7 @@ def build_svg() -> str:
     sub_y = sens_y + 65
     sub_gap = 18
     checks = [
-        ("Model hardening", "AR ridge; Poisson offset;\nquadratic distributed lag.", pal["steps"][2]),
+        ("Model specification", "AR ridge; Poisson offset;\nquadratic distributed lag.", pal["steps"][2]),
         ("Station weighting", "Equal-weight composite\nvs population-weighted.", pal["steps"][0]),
         ("Station robustness", "Leave-one-station-out\nstation composites.", pal["steps"][1]),
         ("Predictor noise", "Noise perturbation\n(0.25–0.50 SD).", pal["steps"][3]),

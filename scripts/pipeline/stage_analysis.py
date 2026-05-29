@@ -520,7 +520,7 @@ def summarize_comparator(
     }
 
 
-def run_hardening_comparators(df: pd.DataFrame) -> pd.DataFrame:
+def run_comparator_sensitivity(df: pd.DataFrame) -> pd.DataFrame:
     rows: list[dict[str, float | int | str]] = []
     for horizon in [1, 2, 3]:
         rows.append(
@@ -543,7 +543,7 @@ def run_hardening_comparators(df: pd.DataFrame) -> pd.DataFrame:
             )
         )
     out = pd.DataFrame(rows)
-    out.to_csv("results/benchmarks/hardening_comparators.tsv", sep="\t", index=False)
+    out.to_csv("results/benchmarks/comparator_sensitivity.tsv", sep="\t", index=False)
     return out
 
 
@@ -1172,7 +1172,7 @@ def main() -> int:
     run_reporting_lag_sensitivity(df)
     run_source_restriction_sensitivity(df, max_year=2020)
     run_sensitivity_analyses(df)
-    run_hardening_comparators(df)
+    run_comparator_sensitivity(df)
 
     print("Analysis stage completed operational horizons + harmonic baseline + moving-block CI + online policies")
     return 0

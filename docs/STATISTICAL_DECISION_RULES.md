@@ -11,7 +11,7 @@
 - Lead times: 1–3 weeks.
 - Baseline model: harmonic seasonal regression using sine/cosine annual terms.
 - Primary model: ridge regression with the same seasonal terms plus population-weighted climate signals.
-- Hardening comparators: autoregressive seasonal ridge, Poisson offset count model, and quadratic distributed-lag ridge sensitivity.
+- Comparator sensitivity analyses: autoregressive seasonal ridge, Poisson offset count model, and quadratic distributed-lag ridge sensitivity.
 - Primary metric: paired MAE difference on matched prediction weeks.
 - Uncertainty: moving-block bootstrap with fixed reproducible seeds.
 

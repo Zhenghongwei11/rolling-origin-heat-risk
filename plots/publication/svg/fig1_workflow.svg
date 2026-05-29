@@ -39,7 +39,7 @@
       <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" transform="translate(549, 68) scale(1.0)" fill="#4338ca"/>
       <text x="541" y="125" fill="#0f172a" font-size="15" font-weight="700">3. Prediction engine</text>
       <text x="541" y="155" fill="#475569" font-size="13" line-height="22">
-        <tspan x="541" y="155">Baseline: harmonic seasonality</tspan><tspan x="541" y="177">Primary: ridge + climate signals</tspan><tspan x="541" y="199">Comparator analyses:</tspan><tspan x="541" y="221">• AR seasonal ridge</tspan><tspan x="541" y="243">• Poisson offset; quadratic DL</tspan><tspan x="541" y="265">Mild regularization (prespecified)</tspan>
+        <tspan x="541" y="155">Baseline: harmonic seasonality</tspan><tspan x="541" y="177">Primary: ridge + climate signals</tspan><tspan x="541" y="199">Comparator analyses:</tspan><tspan x="541" y="221">• AR seasonal ridge</tspan><tspan x="541" y="243">• Poisson offset; quadratic DL</tspan><tspan x="541" y="265">Nested ridge regularization</tspan>
       </text>
     </g>
 

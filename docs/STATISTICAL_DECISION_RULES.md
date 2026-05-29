@@ -10,10 +10,10 @@
 - Split scheme: leakage-safe rolling-origin evaluation with an expanding training window.
 - Lead times: 1–3 weeks.
 - Baseline model: harmonic seasonal regression using sine/cosine annual terms.
-- Primary model: ridge regression with the same seasonal terms plus population-weighted climate signals.
-- Comparator sensitivity analyses: autoregressive seasonal ridge, Poisson offset count model, and quadratic distributed-lag ridge sensitivity.
+- Primary model: ridge regression with the same seasonal terms plus population-weighted climate signals; ridge regularization is selected within each rolling training window.
+- Comparator sensitivity analyses: same-season historical median, persistence, autoregressive seasonal ridge, one- and two-week delayed autoregressive variants, Poisson offset count model, and quadratic distributed-lag ridge sensitivity.
 - Primary metric: paired MAE difference on matched prediction weeks.
-- Uncertainty: moving-block bootstrap with fixed reproducible seeds.
+- Uncertainty: moving-block bootstrap with fixed reproducible seeds, plus block-length sensitivity.
 
 ## Decision analysis
 - Event definition: high-mortality week defined by the empirical outcome quantile in the training window.

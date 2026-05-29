@@ -23,6 +23,8 @@ FEATURES = [
     "nws_advisory_days_pw",
 ]
 
+ALPHA_GRID = [0.1, 1.0, 10.0]
+
 
 @dataclass
 class HorizonEval:
@@ -42,6 +44,7 @@ class HorizonEval:
     hip_score: np.ndarray
     policy_thresholds: pd.DataFrame | None = None
     policy_alerts: pd.DataFrame | None = None
+    hyperparams: pd.DataFrame | None = None
 
 
 @dataclass
@@ -99,6 +102,37 @@ def ridge_fit(x_train: np.ndarray, y_train: np.ndarray, alpha: float) -> RidgeMo
 def ridge_predict(model: RidgeModel, x: np.ndarray) -> np.ndarray:
     x_z = (x - model.mean_x) / model.std_x
     return model.y_mean + (x_z @ model.beta)
+
+
+def select_ridge_alpha_time_series(
+    x_train: np.ndarray,
+    y_train: np.ndarray,
+    alpha_grid: list[float] | None = None,
+    min_inner_train: int = 24,
+    max_inner_predictions: int = 22,
+) -> tuple[float, float, int]:
+    grid = alpha_grid or ALPHA_GRID
+    if len(y_train) <= min_inner_train + 1:
+        return 1.0, np.nan, 0
+
+    scores: list[tuple[float, float, int]] = []
+    first_validation_idx = max(min_inner_train, len(y_train) - max_inner_predictions)
+    for candidate_alpha in grid:
+        errors: list[float] = []
+        for j in range(first_validation_idx, len(y_train)):
+            try:
+                model = ridge_fit(x_train[:j], y_train[:j], alpha=float(candidate_alpha))
+                pred = float(ridge_predict(model, x_train[j : j + 1])[0])
+                errors.append(abs(float(y_train[j]) - pred))
+            except np.linalg.LinAlgError:
+                continue
+        if errors:
+            scores.append((float(np.mean(errors)), float(candidate_alpha), int(len(errors))))
+
+    if not scores:
+        return 1.0, np.nan, 0
+    best_score, best_alpha, n_inner = sorted(scores, key=lambda item: (item[0], item[1]))[0]
+    return float(best_alpha), float(best_score), int(n_inner)
 
 
 def select_block_length(n: int) -> int:
@@ -193,13 +227,20 @@ def merge_count_inputs_if_needed(df: pd.DataFrame) -> pd.DataFrame:
         return df
     raw = pd.read_csv(raw_path)
     needed = ["mmwr_year", "mmwr_week", "deaths", "pop_100k"]
+    optional = [c for c in ["suppressed"] if c in raw.columns]
     if not set(needed).issubset(raw.columns):
         return df
-    raw = raw[needed].drop_duplicates(["mmwr_year", "mmwr_week"])
+    raw = raw[needed + optional].drop_duplicates(["mmwr_year", "mmwr_week"])
     return df.merge(raw, on=["mmwr_year", "mmwr_week"], how="left")
 
 
-def rolling_origin_eval(df: pd.DataFrame, horizon: int, alpha: float = 1.0, min_train: int = 40) -> HorizonEval:
+def rolling_origin_eval(
+    df: pd.DataFrame,
+    horizon: int,
+    alpha: float | None = 1.0,
+    min_train: int = 40,
+    compute_policies: bool = True,
+) -> HorizonEval:
     d = build_horizon_frame(df, horizon)
     if len(d) <= min_train:
         empty = np.array([], dtype=float)
@@ -227,6 +268,7 @@ def rolling_origin_eval(df: pd.DataFrame, horizon: int, alpha: float = 1.0, min_
 
     policy_threshold_rows: list[dict[str, float | int | str]] = []
     policy_alert_rows: list[dict[str, float | int | str]] = []
+    hyperparam_rows: list[dict[str, float | int | str]] = []
     cost_ratios = [5, 10, 50, 100]
     event_quantiles = [0.85, 0.90, 0.95]
 
@@ -249,16 +291,38 @@ def rolling_origin_eval(df: pd.DataFrame, horizon: int, alpha: float = 1.0, min_
         season_test = seasonal_terms(test_week)
         x_train = np.column_stack([season_train, train[FEATURES].to_numpy(dtype=float)])
         x_test = np.column_stack([season_test, test[FEATURES].to_numpy(dtype=float).reshape(1, -1)])
-        model = ridge_fit(x_train, y_train, alpha=alpha)
+        inner_score = np.nan
+        inner_n = 0
+        if alpha is None:
+            selected_alpha, inner_score, inner_n = select_ridge_alpha_time_series(x_train, y_train)
+        else:
+            selected_alpha = float(alpha)
+        model = ridge_fit(x_train, y_train, alpha=selected_alpha)
         yhat_ridge_train = ridge_predict(model, x_train)
         yhat_ridge = float(ridge_predict(model, x_test)[0])
+
+        hyperparam_rows.append(
+            {
+                "outcome": OUTCOME_ID,
+                "age_group": AGE_GROUP,
+                "horizon_weeks": int(horizon),
+                "t_index": int(len(y_true)),
+                "training_size": int(len(y_train)),
+                "selection": "fixed" if alpha is not None else "nested_time_series_mae",
+                "selected_alpha": float(selected_alpha),
+                "alpha_grid": ",".join(str(x) for x in ALPHA_GRID),
+                "inner_metric": "mae",
+                "inner_metric_value": float(inner_score) if np.isfinite(inner_score) else np.nan,
+                "inner_n_pred_weeks": int(inner_n),
+            }
+        )
 
         y_true.append(y_test)
         pred_baseline.append(yhat_baseline)
         pred_ridge.append(yhat_ridge)
         hip_score.append(float(test["heat_index_pwmean"]))
 
-        if horizon == 1:
+        if horizon == 1 and compute_policies:
             # Online policy calibration on the training window only (no leakage).
             hip_train = train["heat_index_pwmean"].to_numpy(dtype=float)
             hip_test = float(test["heat_index_pwmean"])
@@ -321,6 +385,7 @@ def rolling_origin_eval(df: pd.DataFrame, horizon: int, alpha: float = 1.0, min_
 
     policy_thresholds = pd.DataFrame(policy_threshold_rows) if policy_threshold_rows else None
     policy_alerts = pd.DataFrame(policy_alert_rows) if policy_alert_rows else None
+    hyperparams = pd.DataFrame(hyperparam_rows) if hyperparam_rows else None
 
     return HorizonEval(
         horizon=horizon,
@@ -339,6 +404,7 @@ def rolling_origin_eval(df: pd.DataFrame, horizon: int, alpha: float = 1.0, min_
         hip_score=hip_arr,
         policy_thresholds=policy_thresholds,
         policy_alerts=policy_alerts,
+        hyperparams=hyperparams,
     )
 
 
@@ -348,6 +414,10 @@ def model_matrix(frame: pd.DataFrame, feature_set: str) -> np.ndarray:
 
     if feature_set == "ar_seasonal":
         parts.append(frame[["origin_outcome", "origin_outcome_lag1", "origin_outcome_lag2"]].to_numpy(dtype=float))
+    elif feature_set == "ar_delay_1w":
+        parts.append(frame[["origin_outcome_lag1", "origin_outcome_lag2"]].to_numpy(dtype=float))
+    elif feature_set == "ar_delay_2w":
+        parts.append(frame[["origin_outcome_lag2"]].to_numpy(dtype=float))
     elif feature_set == "nonlinear_distributed_lag":
         lagged_features: list[str] = []
         for feature in FEATURES:
@@ -367,12 +437,16 @@ def rolling_ridge_comparator(
     horizon: int,
     model_name: str,
     feature_set: str,
-    alpha: float = 1.0,
+    alpha: float | None = 1.0,
     min_train: int = 40,
 ) -> dict[str, float | int | str]:
     d = build_horizon_frame(df, horizon)
     if feature_set == "ar_seasonal":
         d = d.dropna(subset=["origin_outcome", "origin_outcome_lag1", "origin_outcome_lag2"]).reset_index(drop=True)
+    elif feature_set == "ar_delay_1w":
+        d = d.dropna(subset=["origin_outcome_lag1", "origin_outcome_lag2"]).reset_index(drop=True)
+    elif feature_set == "ar_delay_2w":
+        d = d.dropna(subset=["origin_outcome_lag2"]).reset_index(drop=True)
     elif feature_set == "nonlinear_distributed_lag":
         lagged_features: list[str] = []
         for feature in FEATURES:
@@ -395,8 +469,52 @@ def rolling_ridge_comparator(
 
         x_train = model_matrix(train, feature_set=feature_set)
         x_test = model_matrix(test, feature_set=feature_set)
-        model = ridge_fit(x_train, y_train, alpha=alpha)
+        selected_alpha = float(alpha) if alpha is not None else select_ridge_alpha_time_series(x_train, y_train)[0]
+        model = ridge_fit(x_train, y_train, alpha=selected_alpha)
         yhat_model = float(ridge_predict(model, x_test)[0])
+
+        y_true.append(y_test)
+        pred_base.append(yhat_baseline)
+        pred_model.append(yhat_model)
+
+    return summarize_comparator(
+        model_name=model_name,
+        horizon=horizon,
+        y_true=np.array(y_true, dtype=float),
+        pred_model=np.array(pred_model, dtype=float),
+        pred_baseline=np.array(pred_base, dtype=float),
+    )
+
+
+def rolling_simple_comparator(
+    df: pd.DataFrame,
+    horizon: int,
+    model_name: str,
+    min_train: int = 40,
+) -> dict[str, float | int | str]:
+    d = build_horizon_frame(df, horizon)
+    y_true: list[float] = []
+    pred_model: list[float] = []
+    pred_base: list[float] = []
+
+    for i in range(min_train, len(d)):
+        train = d.iloc[:i].copy()
+        test = d.iloc[[i]].copy()
+        y_train = train["target_outcome"].to_numpy(dtype=float)
+        y_test = float(test["target_outcome"].iloc[0])
+
+        train_week = train["mmwr_week"].to_numpy(dtype=int)
+        test_week = test["mmwr_week"].to_numpy(dtype=int)
+        base_beta = harmonic_fit(train_week, y_train)
+        yhat_baseline = float(harmonic_predict(base_beta, test_week)[0])
+
+        if model_name == "same_season_historical_median":
+            same_week = train[train["mmwr_week"].astype(int) == int(test_week[0])]["target_outcome"].to_numpy(dtype=float)
+            yhat_model = float(np.median(same_week)) if len(same_week) else float(np.median(y_train))
+        elif model_name == "persistence_origin_mortality":
+            yhat_model = float(test["origin_outcome"].iloc[0])
+        else:
+            raise ValueError(f"Unknown simple comparator: {model_name}")
 
         y_true.append(y_test)
         pred_base.append(yhat_baseline)
@@ -523,12 +641,32 @@ def summarize_comparator(
 def run_comparator_sensitivity(df: pd.DataFrame) -> pd.DataFrame:
     rows: list[dict[str, float | int | str]] = []
     for horizon in [1, 2, 3]:
+        rows.append(rolling_simple_comparator(df, horizon=horizon, model_name="same_season_historical_median"))
+        rows.append(rolling_simple_comparator(df, horizon=horizon, model_name="persistence_origin_mortality"))
         rows.append(
             rolling_ridge_comparator(
                 df,
                 horizon=horizon,
                 model_name="autoregressive_seasonal_ridge",
                 feature_set="ar_seasonal",
+                alpha=1.0,
+            )
+        )
+        rows.append(
+            rolling_ridge_comparator(
+                df,
+                horizon=horizon,
+                model_name="autoregressive_delayed_1w",
+                feature_set="ar_delay_1w",
+                alpha=1.0,
+            )
+        )
+        rows.append(
+            rolling_ridge_comparator(
+                df,
+                horizon=horizon,
+                model_name="autoregressive_delayed_2w",
+                feature_set="ar_delay_2w",
                 alpha=1.0,
             )
         )
@@ -662,6 +800,9 @@ def decision_tables(eval_h1: HorizonEval) -> tuple[pd.DataFrame, pd.DataFrame, p
                         "n_eval_weeks": n,
                     }
                 )
+                per_week_cost = int(ratio) * ((alert == 0) & (y_event == 1)).astype(float) + ((alert == 1) & (y_event == 0)).astype(float)
+                block_len = select_block_length(len(per_week_cost))
+                ci_l, ci_u = moving_block_bootstrap_ci(per_week_cost, block_length=block_len, seed=1000 + int(ratio) + int(q * 100))
                 cost_rows.append(
                     {
                         "outcome": OUTCOME_ID,
@@ -671,7 +812,11 @@ def decision_tables(eval_h1: HorizonEval) -> tuple[pd.DataFrame, pd.DataFrame, p
                         "threshold_type": "online_train_only_expected_cost",
                         "event_quantile": float(q),
                         "cost_ratio": int(ratio),
-                        "expected_cost": (int(ratio) * fn + 1.0 * fp) / n if n else np.nan,
+                        "expected_cost": float(np.mean(per_week_cost)) if n else np.nan,
+                        "ci_lower": ci_l,
+                        "ci_upper": ci_u,
+                        "bootstrap": "moving_block",
+                        "block_length": int(block_len),
                     }
                 )
 
@@ -781,11 +926,68 @@ def write_correlation_and_vif(df: pd.DataFrame) -> None:
     pd.DataFrame(vif_rows).to_csv("results/analysis/signal_vif.tsv", sep="\t", index=False)
 
 
+def write_count_distribution(df: pd.DataFrame) -> None:
+    if "deaths" not in df.columns:
+        pd.DataFrame([{"metric": "available", "value": 0}]).to_csv("results/analysis/weekly_count_distribution.tsv", sep="\t", index=False)
+        return
+
+    d = df.copy()
+    rows: list[dict[str, float | int | str]] = [
+        {"metric": "n_heat_season_weeks", "value": int(len(d))},
+        {"metric": "death_count_min", "value": float(d["deaths"].min())},
+        {"metric": "death_count_p25", "value": float(d["deaths"].quantile(0.25))},
+        {"metric": "death_count_median", "value": float(d["deaths"].median())},
+        {"metric": "death_count_p75", "value": float(d["deaths"].quantile(0.75))},
+        {"metric": "death_count_max", "value": float(d["deaths"].max())},
+        {"metric": "death_count_mean", "value": float(d["deaths"].mean())},
+        {"metric": "rate_min_per_100000", "value": float(d["outcome_rate_per_100000"].min())},
+        {"metric": "rate_median_per_100000", "value": float(d["outcome_rate_per_100000"].median())},
+        {"metric": "rate_max_per_100000", "value": float(d["outcome_rate_per_100000"].max())},
+    ]
+    if "suppressed" in d.columns:
+        rows.append({"metric": "suppressed_or_reconstructed_weeks", "value": int(d["suppressed"].fillna(False).astype(bool).sum())})
+    if "pop_100k" in d.columns:
+        rows.extend(
+            [
+                {"metric": "population_100k_min", "value": float(d["pop_100k"].min())},
+                {"metric": "population_100k_max", "value": float(d["pop_100k"].max())},
+            ]
+        )
+    pd.DataFrame(rows).to_csv("results/analysis/weekly_count_distribution.tsv", sep="\t", index=False)
+
+
+def write_bootstrap_sensitivity(horizon_results: list[HorizonEval]) -> None:
+    rows: list[dict[str, float | int | str]] = []
+    for r in horizon_results:
+        improvement = np.abs(r.y_true - r.pred_baseline) - np.abs(r.y_true - r.pred_ridge)
+        default_block = select_block_length(len(improvement))
+        candidate_blocks = sorted({max(1, default_block // 2), default_block, min(len(improvement), default_block * 2)})
+        for block_len in candidate_blocks:
+            seed = 42 if block_len == default_block else 2000 + int(r.horizon) + int(block_len)
+            ci_l, ci_u = moving_block_bootstrap_ci(improvement, block_length=block_len, seed=seed)
+            rows.append(
+                {
+                    "outcome": OUTCOME_ID,
+                    "age_group": AGE_GROUP,
+                    "horizon_weeks": int(r.horizon),
+                    "metric": "mae_improvement",
+                    "block_length": int(block_len),
+                    "is_default": int(block_len == default_block),
+                    "delta_vs_baseline": float(np.mean(improvement)) if len(improvement) else np.nan,
+                    "ci_lower": ci_l,
+                    "ci_upper": ci_u,
+                    "n_pred_weeks": int(len(improvement)),
+                    "bootstrap": "moving_block",
+                }
+            )
+    pd.DataFrame(rows).to_csv("results/benchmarks/bootstrap_sensitivity.tsv", sep="\t", index=False)
+
+
 def run_reporting_lag_sensitivity(df: pd.DataFrame) -> None:
     if len(df) <= 20:
         return
     d = df.iloc[:-8].copy()
-    out = rolling_origin_eval(d, horizon=1)
+    out = rolling_origin_eval(d, horizon=1, alpha=None, compute_policies=False)
 
     rows_eval = [
         {
@@ -854,7 +1056,7 @@ def run_source_restriction_sensitivity(df: pd.DataFrame, max_year: int = 2020) -
     out_dir = Path("results/benchmarks_source_restriction")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    horizon_results = [rolling_origin_eval(d, h) for h in [1, 2, 3]]
+    horizon_results = [rolling_origin_eval(d, h, alpha=None, compute_policies=False) for h in [1, 2, 3]]
     paired_rows = []
     forecast_rows = []
     for r in horizon_results:
@@ -971,7 +1173,6 @@ def run_sensitivity_analyses(df_base: pd.DataFrame) -> None:
         scenarios.append({"scenario_id": f"noise_{sd:g}sd", "exclude_station": None, "weight_scheme": "population", "noise_sd_frac": sd})
 
     sens_forecast_rows = []
-    sens_cost_rows = []
 
     rng = np.random.default_rng(7)
 
@@ -995,11 +1196,7 @@ def run_sensitivity_analyses(df_base: pd.DataFrame) -> None:
         real_mask = d["outcome_source"].str.startswith("CDC_WONDER") if "outcome_source" in d.columns else pd.Series(True, index=d.index)
         d = d[heat_mask & real_mask].reset_index(drop=True)
 
-        h1 = rolling_origin_eval(d, horizon=1)
-        alert_utility, expected_cost, _, _, _ = decision_tables(h1)
-        for _, row in expected_cost.iterrows():
-            sens_cost_rows.append({"scenario_id": scenario_id, "exclude_station": exclude_station or "", "weight_scheme": weight_scheme, "noise_sd_frac": noise_sd_frac, **row.to_dict()})
-
+        h1 = rolling_origin_eval(d, horizon=1, alpha=None, compute_policies=False)
         sens_forecast_rows.append(
             {
                 "scenario_id": scenario_id,
@@ -1020,8 +1217,9 @@ def run_sensitivity_analyses(df_base: pd.DataFrame) -> None:
 
     if sens_forecast_rows:
         pd.DataFrame(sens_forecast_rows).to_csv("results/benchmarks/sensitivity_forecast_eval.tsv", sep="\t", index=False)
-    if sens_cost_rows:
-        pd.DataFrame(sens_cost_rows).to_csv("results/benchmarks/sensitivity_expected_cost.tsv", sep="\t", index=False)
+    stale_cost = Path("results/benchmarks/sensitivity_expected_cost.tsv")
+    if stale_cost.exists():
+        stale_cost.unlink()
 
 
 def main() -> int:
@@ -1039,14 +1237,17 @@ def main() -> int:
     df = df[heat_mask & real_mask].reset_index(drop=True)
     print(f"Analysis restricted to {len(df)} real CDC heat-season weeks (MMWR {HEAT_SEASON_WEEK_MIN}-{HEAT_SEASON_WEEK_MAX}).")
 
-    horizon_results = [rolling_origin_eval(df, h) for h in [1, 2, 3]]
+    horizon_results = [rolling_origin_eval(df, h, alpha=None) for h in [1, 2, 3]]
 
     forecast_rows = []
     paired_rows = []
     method_rows = []
     claim_rows = []
+    hyperparam_frames = []
 
     for r in horizon_results:
+        if r.hyperparams is not None and not r.hyperparams.empty:
+            hyperparam_frames.append(r.hyperparams)
         forecast_rows.append(
             {
                 "outcome": OUTCOME_ID,
@@ -1119,6 +1320,9 @@ def main() -> int:
     pd.DataFrame(paired_rows).to_csv("results/benchmarks/forecast_eval_paired.tsv", sep="\t", index=False)
     pd.DataFrame(method_rows).to_csv("results/benchmarks/method_benchmark.tsv", sep="\t", index=False)
     pd.DataFrame(claim_rows).to_csv("results/effect_sizes/claim_effects.tsv", sep="\t", index=False)
+    if hyperparam_frames:
+        pd.concat(hyperparam_frames, ignore_index=True).to_csv("results/benchmarks/hyperparams.tsv", sep="\t", index=False)
+    write_bootstrap_sensitivity(horizon_results)
 
     h1 = horizon_results[0]
     alert_utility, expected_cost, onset, episode_log, policy_thresholds = decision_tables(h1)
@@ -1169,6 +1373,7 @@ def main() -> int:
     rep.to_csv("results/replication/state_effects.tsv", sep="\t", index=False)
 
     write_correlation_and_vif(df)
+    write_count_distribution(df)
     run_reporting_lag_sensitivity(df)
     run_source_restriction_sensitivity(df, max_year=2020)
     run_sensitivity_analyses(df)

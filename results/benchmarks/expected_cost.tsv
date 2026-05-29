@@ -1,25 +1,25 @@
-outcome	age_group	policy	horizon_weeks	threshold_type	event_quantile	cost_ratio	expected_cost
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	5	0.5345528455284553
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	10	0.6951219512195121
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	50	0.9044715447154471
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	100	1.241869918699187
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	5	0.774390243902439
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	10	0.758130081300813
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	50	0.8963414634146342
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	100	0.7947154471544715
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	5	0.6138211382113821
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	10	0.6890243902439024
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	50	0.8008130081300813
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	100	1.0609756097560976
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	5	0.7642276422764228
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	10	1.0853658536585367
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	50	0.926829268292683
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	100	0.8252032520325203
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	5	0.3800813008130081
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	10	0.6585365853658537
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	50	0.8617886178861789
-X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	100	0.926829268292683
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	5	0.3617886178861789
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	10	0.7601626016260162
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	50	0.959349593495935
-X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	100	0.8760162601626016
+outcome	age_group	policy	horizon_weeks	threshold_type	event_quantile	cost_ratio	expected_cost	ci_lower	ci_upper	bootstrap	block_length
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	5	0.5345528455284553	0.4064532520325203	0.6646341463414634	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	10	0.6951219512195121	0.491869918699187	0.9695630081300812	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	50	0.9044715447154471	0.6422764227642277	1.3170731707317074	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.85	100	1.241869918699187	0.6727642276422764	2.004776422764227	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	5	0.782520325203252	0.6138211382113821	0.9533028455284552	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	10	0.7520325203252033	0.6788617886178862	0.8211382113821138	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	50	0.9024390243902439	0.7560467479674797	1.0529471544715445	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.85	100	0.8008130081300813	0.725609756097561	0.8699186991869918	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	5	0.6138211382113821	0.4145833333333333	0.8985772357723575	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	10	0.6890243902439024	0.4714939024390244	0.975660569105691	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	50	0.8008130081300813	0.5832825203252033	1.1302845528455283	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.9	100	1.0609756097560976	0.646239837398374	1.6483739837398375	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	5	0.790650406504065	0.495630081300813	1.1608231707317072	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	10	1.0060975609756098	0.7336382113821138	1.2970020325203249	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	50	0.9329268292682927	0.774339430894309	1.054979674796748	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.9	100	0.8313008130081301	0.7540650406504065	0.9004065040650406	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	5	0.3800813008130081	0.18490853658536585	0.6220020325203252	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	10	0.6585365853658537	0.34547764227642275	1.0977642276422763	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	50	0.8617886178861789	0.6544207317073171	1.176930894308943	moving_block	14
+X30_rate_per_100000	65plus	hazard_only	1	online_train_only_expected_cost	0.95	100	0.926829268292683	0.6849593495934959	1.3516260162601625	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	5	0.3719512195121951	0.16260162601626016	0.636229674796748	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	10	0.782520325203252	0.38602642276422766	1.2949186991869917	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	50	0.9776422764227642	0.8394308943089431	1.1280487804878048	moving_block	14
+X30_rate_per_100000	65plus	health_risk	1	online_train_only_expected_cost	0.95	100	0.8861788617886179	0.8292682926829268	0.9471544715447154	moving_block	14

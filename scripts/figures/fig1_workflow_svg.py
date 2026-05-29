@@ -104,7 +104,7 @@ def build_svg() -> str:
                 "Comparator analyses:",
                 "• AR seasonal ridge",
                 "• Poisson offset; quadratic DL",
-                "Mild regularization (prespecified)",
+                "Nested ridge regularization",
             ],
             pal["steps"][2],
             icons["model"],

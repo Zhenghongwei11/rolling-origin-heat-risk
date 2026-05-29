@@ -14,7 +14,7 @@ make reproduce
 The command regenerates:
 
 - `results/analysis/analysis_table.tsv`
-- `results/benchmarks/*.tsv`, including primary forecast comparisons, comparator sensitivity analyses, and decision-cost tables
+- `results/benchmarks/*.tsv`, including primary forecast comparisons, nested ridge regularization selections, comparator sensitivity analyses, bootstrap sensitivity, and decision-cost tables
 - `plots/publication/pdf/*` and `plots/publication/png/*`
 - `docs/FIGURE_PROVENANCE.tsv`
 
@@ -35,7 +35,7 @@ Current main figures:
 
 - Figure 1: workflow and leakage-safe evaluation design
 - Figure 2: primary paired MAE comparison
-- Figure 3: comparator sensitivity analyses
+- Figure 3: one-week comparator sensitivity analyses
 - Figure 4: decision-analytic expected cost
 - Supplementary Figure S1: station weights
 - Supplementary Figure S2: threshold sensitivity

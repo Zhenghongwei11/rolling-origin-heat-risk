@@ -1,2 +1,2 @@
 outcome	age_group	horizon_weeks	split_scheme	metric	delta_vs_baseline	ci_lower	ci_upper	n_pred_weeks	bootstrap	block_length
-X30_rate_per_100000	65plus	1	rolling_origin_exclude_last_8w	mae_improvement	-0.0004451857617448666	-0.0014034142857146511	8.385769821791237e-05	484	moving_block	14
+X30_rate_per_100000	65plus	1	rolling_origin_exclude_last_8w	mae_improvement	-0.0001871750920753049	-0.000945628424800059	0.00026162418160513405	484	moving_block	14

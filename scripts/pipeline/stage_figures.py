@@ -75,8 +75,8 @@ def plot_fig2_mae_improvement(forecast_paired: pd.DataFrame) -> None:
 
 def plot_fig3_comparator_sensitivity(comparator_sensitivity: pd.DataFrame) -> None:
     """
-    Fig3: Comparator sensitivity analysis. Shows whether the model checks
-    support the manuscript's updated interpretation.
+    Fig3: One-week comparator sensitivity analysis. Shows whether added
+    information comes from climate proxies or recent mortality surveillance.
     """
     required = {"model", "horizon_weeks", "delta_vs_harmonic_baseline", "ci_lower", "ci_upper"}
     missing = required - set(comparator_sensitivity.columns)
@@ -93,55 +93,68 @@ def plot_fig3_comparator_sensitivity(comparator_sensitivity: pd.DataFrame) -> No
     d["ci_upper"] = d["ci_upper"].astype(float)
 
     label_map = {
-        "autoregressive_seasonal_ridge": "Autoregressive\nseasonal ridge",
-        "poisson_offset_climate": "Poisson offset\nclimate model",
-        "quadratic_distributed_lag_ridge": "Quadratic distributed-\nlag ridge",
+        "persistence_origin_mortality": "Persistence",
+        "autoregressive_seasonal_ridge": "Autoregressive seasonal",
+        "autoregressive_delayed_1w": "Delayed AR, one week",
+        "autoregressive_delayed_2w": "Delayed AR, two weeks",
+        "same_season_historical_median": "Same-season median",
+        "poisson_offset_climate": "Poisson offset climate",
+        "quadratic_distributed_lag_ridge": "Quadratic distributed lag",
     }
     palette = {
-        "autoregressive_seasonal_ridge": "#6C3483",
+        "persistence_origin_mortality": "#6C3483",
+        "autoregressive_seasonal_ridge": "#7D3C98",
+        "autoregressive_delayed_1w": "#884EA0",
+        "autoregressive_delayed_2w": "#A569BD",
+        "same_season_historical_median": "#566573",
         "poisson_offset_climate": "#1F618D",
         "quadratic_distributed_lag_ridge": "#117A65",
     }
     ordered_models = [
+        "persistence_origin_mortality",
         "autoregressive_seasonal_ridge",
+        "autoregressive_delayed_1w",
+        "autoregressive_delayed_2w",
+        "same_season_historical_median",
         "poisson_offset_climate",
         "quadratic_distributed_lag_ridge",
     ]
     d = d[d["model"].isin(ordered_models)].copy()
+    d = d[d["horizon_weeks"].astype(int) == 1].copy()
     if d.empty:
         raise ValueError("plot_fig3_comparator_sensitivity: no recognized comparator rows found.")
 
-    offsets = {1: -0.18, 2: 0.0, 3: 0.18}
-    fig, ax = plt.subplots(figsize=(7.6, 4.5))
-    ax.axhline(0, color="#7B7D7D", lw=1.2, ls="--")
+    d["model_order"] = d["model"].map({m: i for i, m in enumerate(reversed(ordered_models))})
+    d = d.sort_values("model_order")
 
-    for model_i, model in enumerate(ordered_models):
-        dd = d[d["model"] == model].sort_values("horizon_weeks")
-        x = [model_i + offsets[int(h)] for h in dd["horizon_weeks"]]
-        y = dd["delta_vs_harmonic_baseline"].to_numpy(dtype=float)
-        lo = dd["ci_lower"].to_numpy(dtype=float)
-        hi = dd["ci_upper"].to_numpy(dtype=float)
+    fig, ax = plt.subplots(figsize=(7.6, 4.8))
+    ax.axvline(0, color="#7B7D7D", lw=1.2, ls="--")
+
+    for _, row in d.iterrows():
+        model = str(row["model"])
+        y = float(row["model_order"])
+        x = float(row["delta_vs_harmonic_baseline"])
+        lo = float(row["ci_lower"])
+        hi = float(row["ci_upper"])
         color = palette[model]
-        for xx, yy, ll, hh, horizon in zip(x, y, lo, hi, dd["horizon_weeks"], strict=False):
-            ax.errorbar(
-                xx,
-                yy,
-                yerr=[[yy - ll], [hh - yy]],
-                fmt="o",
-                color=color,
-                ecolor=color,
-                elinewidth=1.8,
-                capsize=4,
-                markersize=7.5,
-            )
-            ax.text(xx, yy + 0.00035, f"{int(horizon)}w", ha="center", va="bottom", fontsize=8, color="#17202A")
+        ax.errorbar(
+            x,
+            y,
+            xerr=[[x - lo], [hi - x]],
+            fmt="o",
+            color=color,
+            ecolor=color,
+            elinewidth=1.8,
+            capsize=4,
+            markersize=7.5,
+        )
 
-    ax.set_xticks(range(len(ordered_models)))
-    ax.set_xticklabels([label_map[m] for m in ordered_models])
-    ax.set_ylabel("MAE difference vs harmonic baseline\n(per 100,000; positive favors comparator)")
-    ax.set_ylim(-0.0027, 0.0095)
+    ax.set_yticks(range(len(ordered_models)))
+    ax.set_yticklabels([label_map[m] for m in reversed(ordered_models)])
+    ax.set_xlabel("MAE difference vs harmonic baseline\n(per 100,000; positive favors comparator)")
+    ax.set_xlim(-0.0028, 0.0108)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.grid(axis="y", alpha=0.22)
+    ax.grid(axis="x", alpha=0.22)
 
     fig.tight_layout()
     save_fig(fig, "fig3_comparator_sensitivity")

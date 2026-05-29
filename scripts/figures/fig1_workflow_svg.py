@@ -3,8 +3,8 @@ from __future__ import annotations
 
 """
 Deterministic SVG generator for Figure 1 (workflow schematic).
-Updated: v3.3 Compact Stability Release.
-Fixes: Removed top titles, tightened horizontal layout to prevent clipping.
+Updated: v3.4 Comparator Hardening Release.
+Fixes: Explicitly represents the post-review hardening analyses in the workflow.
 """
 
 from dataclasses import dataclass
@@ -104,9 +104,11 @@ def build_svg() -> str:
             "3. Prediction engine",
             [
                 "Baseline: harmonic seasonality",
-                "Comparator: ridge + climate signals",
+                "Primary: ridge + climate signals",
+                "Hardening comparators:",
+                "• AR seasonal ridge",
+                "• Poisson offset; quadratic DL",
                 "Mild regularization (prespecified)",
-                "Collinearity checked (VIF < 5)",
             ],
             pal["steps"][2],
             icons["model"],
@@ -183,17 +185,18 @@ def build_svg() -> str:
     sens_w = W - 2 * left
     sens_h = 240
     parts.append(f'<rect x="{left}" y="{sens_y}" width="{sens_w}" height="{sens_h}" rx="14" fill="{pal["foundation_bg"]}" stroke="{pal["border"]}" stroke-width="1" stroke-dasharray="8 4"/>')
-    parts.append(f'<text x="{left+25}" y="{sens_y+35}" fill="{pal["text"]}" font-size="18" font-weight="800">Sensitivity analyses</text>')
+    parts.append(f'<text x="{left+25}" y="{sens_y+35}" fill="{pal["text"]}" font-size="18" font-weight="800">Robustness and sensitivity analyses</text>')
     
-    sub_w, sub_h = 275, 90
+    sub_w, sub_h = 218, 90
     sub_x0 = left + 25
     sub_y = sens_y + 65
-    sub_gap = 25
+    sub_gap = 18
     checks = [
+        ("Model hardening", "AR ridge; Poisson offset;\nquadratic distributed lag.", pal["steps"][2]),
         ("Station weighting", "Equal-weight composite\nvs population-weighted.", pal["steps"][0]),
-        ("Station robustness", "Leave-one-station-out (LOSO)\ncomposites.", pal["steps"][1]),
-        ("Predictor noise", "Noise perturbation\n(0.25–0.50 SD).", pal["steps"][2]),
-        ("Time window", "Restrict to 1999–2020\n(consistent outcome source).", pal["steps"][4]),
+        ("Station robustness", "Leave-one-station-out\nstation composites.", pal["steps"][1]),
+        ("Predictor noise", "Noise perturbation\n(0.25–0.50 SD).", pal["steps"][3]),
+        ("Event / time window", "85–95% event threshold;\nrestrict to 1999–2020.", pal["steps"][4]),
     ]
     for i, (t1, t2, color) in enumerate(checks):
         sx = sub_x0 + i * (sub_w + sub_gap)

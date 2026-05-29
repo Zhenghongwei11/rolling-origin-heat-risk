@@ -19,4 +19,3 @@ run_stage "analysis" "cd '$ROOT_DIR' && python3 scripts/pipeline/stage_analysis.
 run_stage "figures" "cd '$ROOT_DIR' && python3 scripts/pipeline/stage_figures.py"
 
 echo "Reproduction run completed. Logs: $LOG_DIR"
-

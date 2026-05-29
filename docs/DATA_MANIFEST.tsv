@@ -1,5 +1,3 @@
 dataset_id	url	access	notes
-NOAA_GHCN_Daily	https://www.ncei.noaa.gov/access/services/data/v1	Public HTTPS API	Daily station summaries (TMAX/TMIN); this repo includes a snapshot CSV used in analyses.
-CDC_WONDER_MCD_X30	https://wonder.cdc.gov/mcd-icd10.html	CDC WONDER UI export	ICD-10 X30 (Exposure to excessive natural heat), age ≥65 years; this repo includes a weekly aggregated snapshot CSV used in analyses.
-CDC_WONDER_UCD_X30	https://wonder.cdc.gov/ucd-icd10-expanded.html	CDC WONDER UI export	For more recent years, CDC WONDER tables may be hosted under different endpoints; see `scripts/pipeline/fetch_cdc_wonder.py` for supported TSV filenames.
-
+NOAA_GHCN_Daily	https://www.ncei.noaa.gov/access/services/data/v1	Public HTTPS API	Daily station summaries (TMAX/TMIN) for six stations; this repo includes the snapshot CSV used in analyses.
+CDC_WONDER_X30	https://wonder.cdc.gov/	CDC WONDER public export	ICD-10 X30 (Exposure to excessive natural heat), age ≥65 years; this repo includes the weekly aggregated snapshot CSV used in analyses.

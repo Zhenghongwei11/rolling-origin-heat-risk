@@ -1,0 +1,19 @@
+{
+  "title": "Rolling-Origin Heat Risk: reproducibility package",
+  "upload_type": "software",
+  "description": "Code, public-data snapshots, derived tables, and publication figures for a rolling-origin evaluation of climate-signal integration for short-horizon heat-related mortality early warning in older adults.",
+  "creators": [
+    {
+      "name": "Zheng, Hongwei",
+      "affiliation": "Quanzhou Medical College"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "heat-related mortality",
+    "early warning",
+    "rolling-origin evaluation",
+    "environmental epidemiology",
+    "public health"
+  ]
+}

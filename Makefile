@@ -1,8 +1,8 @@
 SHELL := /bin/zsh
 
-.PHONY: reproduce preprocess analysis figures fetch
+.PHONY: reproduce fetch preprocess analysis figures
 
-# Reviewer-facing default: uses included data/raw snapshots.
+# Default reproduction uses included public data snapshots.
 reproduce:
 	./scripts/reproduce_one_click.sh
 
@@ -17,4 +17,3 @@ analysis:
 
 figures:
 	python3 scripts/pipeline/stage_figures.py
-

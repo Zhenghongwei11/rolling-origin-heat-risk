@@ -96,7 +96,82 @@ def plot_fig3(forecast_paired: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def plot_fig4(expected_cost: pd.DataFrame) -> None:
+def plot_fig4(hardening: pd.DataFrame) -> None:
+    """
+    Fig3: Comparator hardening analysis. Shows whether the revised model checks
+    support the manuscript's updated interpretation.
+    """
+    required = {"model", "horizon_weeks", "delta_vs_harmonic_baseline", "ci_lower", "ci_upper"}
+    missing = required - set(hardening.columns)
+    if missing:
+        raise ValueError(
+            f"plot_fig4: hardening_comparators.tsv is missing required columns: {missing}. "
+            "Re-run stage_analysis.py to regenerate the file."
+        )
+
+    d = hardening.copy()
+    d["horizon_weeks"] = d["horizon_weeks"].astype(int)
+    d["delta_vs_harmonic_baseline"] = d["delta_vs_harmonic_baseline"].astype(float)
+    d["ci_lower"] = d["ci_lower"].astype(float)
+    d["ci_upper"] = d["ci_upper"].astype(float)
+
+    label_map = {
+        "autoregressive_seasonal_ridge": "Autoregressive\nseasonal ridge",
+        "poisson_offset_climate": "Poisson offset\nclimate model",
+        "quadratic_distributed_lag_ridge": "Quadratic distributed-\nlag ridge",
+    }
+    palette = {
+        "autoregressive_seasonal_ridge": "#6C3483",
+        "poisson_offset_climate": "#1F618D",
+        "quadratic_distributed_lag_ridge": "#117A65",
+    }
+    ordered_models = [
+        "autoregressive_seasonal_ridge",
+        "poisson_offset_climate",
+        "quadratic_distributed_lag_ridge",
+    ]
+    d = d[d["model"].isin(ordered_models)].copy()
+    if d.empty:
+        raise ValueError("plot_fig4: no recognized hardening comparator rows found.")
+
+    offsets = {1: -0.18, 2: 0.0, 3: 0.18}
+    fig, ax = plt.subplots(figsize=(7.6, 4.5))
+    ax.axhline(0, color="#7B7D7D", lw=1.2, ls="--")
+
+    for model_i, model in enumerate(ordered_models):
+        dd = d[d["model"] == model].sort_values("horizon_weeks")
+        x = [model_i + offsets[int(h)] for h in dd["horizon_weeks"]]
+        y = dd["delta_vs_harmonic_baseline"].to_numpy(dtype=float)
+        lo = dd["ci_lower"].to_numpy(dtype=float)
+        hi = dd["ci_upper"].to_numpy(dtype=float)
+        color = palette[model]
+        for xx, yy, ll, hh, horizon in zip(x, y, lo, hi, dd["horizon_weeks"], strict=False):
+            ax.errorbar(
+                xx,
+                yy,
+                yerr=[[yy - ll], [hh - yy]],
+                fmt="o",
+                color=color,
+                ecolor=color,
+                elinewidth=1.8,
+                capsize=4,
+                markersize=7.5,
+            )
+            ax.text(xx, yy + 0.00035, f"{int(horizon)}w", ha="center", va="bottom", fontsize=8, color="#17202A")
+
+    ax.set_xticks(range(len(ordered_models)))
+    ax.set_xticklabels([label_map[m] for m in ordered_models])
+    ax.set_ylabel("MAE difference vs harmonic baseline\n(per 100,000; positive favors comparator)")
+    ax.set_ylim(-0.0027, 0.0095)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=0.22)
+
+    fig.tight_layout()
+    save_fig(fig, "fig3_hardening_comparators")
+    plt.close(fig)
+
+
+def plot_fig5(expected_cost: pd.DataFrame) -> None:
     """
     Fig4: Decision-utility summary (policy frontier) expressed as expected cost.
     Uses real pipeline output from results/benchmarks/expected_cost.tsv.
@@ -106,7 +181,7 @@ def plot_fig4(expected_cost: pd.DataFrame) -> None:
     missing = required - set(expected_cost.columns)
     if missing:
         raise ValueError(
-            f"plot_fig4: expected_cost.tsv is missing required columns: {missing}. "
+            f"plot_fig5: expected_cost.tsv is missing required columns: {missing}. "
             "Re-run stage_analysis.py to regenerate the file."
         )
 
@@ -114,12 +189,12 @@ def plot_fig4(expected_cost: pd.DataFrame) -> None:
     if "event_quantile" in d.columns:
         d = d[d["event_quantile"].astype(float) == 0.90].copy()
         if d.empty:
-            raise ValueError("plot_fig4: expected_cost.tsv contains event_quantile but has no rows at 0.90.")
+            raise ValueError("plot_fig5: expected_cost.tsv contains event_quantile but has no rows at 0.90.")
     d["cost_ratio"] = d["cost_ratio"].astype(int)
     d = d.sort_values(["policy", "cost_ratio"])
     policies = list(d["policy"].dropna().astype(str).unique())
     if not policies:
-        raise ValueError("plot_fig4: no policies found in expected_cost.tsv")
+        raise ValueError("plot_fig5: no policies found in expected_cost.tsv")
 
     # Treat cost ratios as ordered categories (equal spacing) for readability.
     ratios = sorted(d["cost_ratio"].unique().tolist())
@@ -146,7 +221,7 @@ def plot_fig4(expected_cost: pd.DataFrame) -> None:
     ax.legend(frameon=False, loc="upper left")
 
     fig.tight_layout()
-    save_fig(fig, "fig3_expected_cost")
+    save_fig(fig, "fig4_expected_cost")
     plt.close(fig)
 
 
@@ -252,6 +327,7 @@ def main() -> int:
     analysis_path = Path("results/analysis/analysis_table.tsv")
     paired_path = Path("results/benchmarks/forecast_eval_paired.tsv")
     cost_path = Path("results/benchmarks/expected_cost.tsv")
+    hardening_path = Path("results/benchmarks/hardening_comparators.tsv")
     if not analysis_path.exists() or not paired_path.exists():
         raise FileNotFoundError("Missing required analysis outputs for figure generation")
 
@@ -261,10 +337,15 @@ def main() -> int:
     plot_fig2(analysis, forecast_paired)
     plot_fig3(forecast_paired)
 
+    if not hardening_path.exists():
+        raise FileNotFoundError(f"Hardening comparator file not found: {hardening_path}. Re-run stage_analysis.py.")
+    hardening = pd.read_csv(hardening_path, sep="\t")
+    plot_fig4(hardening)
+
     if not cost_path.exists():
         raise FileNotFoundError(f"Expected cost file not found: {cost_path}. Re-run stage_analysis.py.")
     expected_cost = pd.read_csv(cost_path, sep="\t")
-    plot_fig4(expected_cost)
+    plot_fig5(expected_cost)
     plot_figS1_station_weights()
     plot_figS2_expected_cost_threshold_sensitivity(expected_cost)
 
@@ -272,7 +353,8 @@ def main() -> int:
         "figure_panel\tscript_path\tanchor_tables\n"
         "Fig1\tscripts/pipeline/stage_figures.py\tplots/publication/svg/fig1_workflow.svg\n"
         "Fig2\tscripts/pipeline/stage_figures.py\tresults/benchmarks/forecast_eval_paired.tsv\n"
-        "Fig3\tscripts/pipeline/stage_figures.py\tresults/benchmarks/expected_cost.tsv; results/benchmarks/policy_thresholds.tsv\n",
+        "Fig3\tscripts/pipeline/stage_figures.py\tresults/benchmarks/hardening_comparators.tsv\n"
+        "Fig4\tscripts/pipeline/stage_figures.py\tresults/benchmarks/expected_cost.tsv; results/benchmarks/policy_thresholds.tsv\n",
         encoding="utf-8",
     )
     prov = Path("docs/FIGURE_PROVENANCE.tsv").read_text(encoding="utf-8")
@@ -292,7 +374,7 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    print("Figures stage generated Fig1/Fig2/Fig3 + FigS1 and updated provenance")
+    print("Figures stage generated Fig1/Fig2/Fig3/Fig4 + FigS1/FigS2 and updated provenance")
     return 0
 
 

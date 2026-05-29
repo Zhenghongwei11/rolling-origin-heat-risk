@@ -1,9 +1,2 @@
 dataset_id	retrieval_datetime_utc	source_url	version_or_revision_tag	checksum	n_records
-NOAA_GHCN_Daily:USW00094728	2026-05-14T15:03:28+00:00	https://www.ncei.noaa.gov/access/services/data/v1	daily-summaries	NA	9497
-NOAA_GHCN_Daily:USW00012960	2026-05-14T15:03:28+00:00	https://www.ncei.noaa.gov/access/services/data/v1	daily-summaries	NA	9497
-NOAA_GHCN_Daily:USW00023174	2026-05-14T15:03:28+00:00	https://www.ncei.noaa.gov/access/services/data/v1	daily-summaries	NA	9497
-NOAA_GHCN_Daily:USW00094846	2026-05-14T15:03:28+00:00	https://www.ncei.noaa.gov/access/services/data/v1	daily-summaries	NA	9497
-NOAA_GHCN_Daily:USW00013874	2026-05-14T15:03:28+00:00	https://www.ncei.noaa.gov/access/services/data/v1	daily-summaries	NA	9497
-NOAA_GHCN_Daily:USW00024233	2026-05-14T15:03:28+00:00	https://www.ncei.noaa.gov/access/services/data/v1	daily-summaries	NA	9497
-CDC_WONDER_X30	2026-05-14T15:03:28+00:00	https://wonder.cdc.gov/	CDC_WONDER_X30	70006cd20674671a19cb977af8fffdf302ac6d9fa6a6824696663a37cded8fe6	1035
-NWS_Storm_Events	2026-05-14T15:03:28+00:00	https://www.ncdc.noaa.gov/stormevents/	planned_integration	NA	0
+CDC_WONDER_X30	2026-05-29T14:32:28+00:00	https://wonder.cdc.gov/	SNAPSHOT	70006cd20674671a19cb977af8fffdf302ac6d9fa6a6824696663a37cded8fe6	1035

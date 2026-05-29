@@ -3,9 +3,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import warnings
 
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 
 
 HEAT_SEASON_WEEK_MIN = 18
@@ -131,10 +133,20 @@ def build_horizon_frame(df: pd.DataFrame, horizon: int) -> pd.DataFrame:
     Keep only within-season contiguous week pairs (same MMWR year and week+h).
     """
     d = df.copy()
+    d["origin_outcome"] = d["outcome_rate_per_100000"]
+    d["origin_outcome_lag1"] = d["outcome_rate_per_100000"].shift(1)
+    d["origin_outcome_lag2"] = d["outcome_rate_per_100000"].shift(2)
+    for feature in FEATURES:
+        d[f"{feature}_lag1"] = d[feature].shift(1)
+        d[f"{feature}_lag2"] = d[feature].shift(2)
     d["target_outcome"] = d["outcome_rate_per_100000"].shift(-horizon)
     d["target_mmwr_year"] = d["mmwr_year"].shift(-horizon)
     d["target_mmwr_week"] = d["mmwr_week"].shift(-horizon)
     d["target_week_start"] = d["week_start"].shift(-horizon)
+    if "deaths" in d.columns:
+        d["target_deaths"] = d["deaths"].shift(-horizon)
+    if "pop_100k" in d.columns:
+        d["target_pop_100k"] = d["pop_100k"].shift(-horizon)
 
     keep = [
         "week_start",
@@ -144,14 +156,47 @@ def build_horizon_frame(df: pd.DataFrame, horizon: int) -> pd.DataFrame:
         "target_mmwr_year",
         "target_mmwr_week",
         "target_outcome",
+        "origin_outcome",
+        "origin_outcome_lag1",
+        "origin_outcome_lag2",
         *FEATURES,
     ]
-    d = d[keep].dropna().reset_index(drop=True)
+    keep.extend([f"{feature}_lag1" for feature in FEATURES])
+    keep.extend([f"{feature}_lag2" for feature in FEATURES])
+    keep.extend([c for c in ["target_deaths", "target_pop_100k"] if c in d.columns])
+    d = d[keep]
+    required_nonmissing = [
+        "mmwr_year",
+        "mmwr_week",
+        "target_mmwr_year",
+        "target_mmwr_week",
+        "target_outcome",
+        *FEATURES,
+    ]
+    d = d.dropna(subset=required_nonmissing).reset_index(drop=True)
 
     same_year = d["target_mmwr_year"].astype(int) == d["mmwr_year"].astype(int)
     contiguous_week = d["target_mmwr_week"].astype(int) == (d["mmwr_week"].astype(int) + int(horizon))
     d = d[same_year & contiguous_week].reset_index(drop=True)
     return d
+
+
+def merge_count_inputs_if_needed(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Attach weekly death counts and denominators when the current analysis table
+    predates the count-scale sensitivity analysis.
+    """
+    if {"deaths", "pop_100k"}.issubset(df.columns):
+        return df
+    raw_path = Path("data/raw/wonder_x30_parsed.csv")
+    if not raw_path.exists():
+        return df
+    raw = pd.read_csv(raw_path)
+    needed = ["mmwr_year", "mmwr_week", "deaths", "pop_100k"]
+    if not set(needed).issubset(raw.columns):
+        return df
+    raw = raw[needed].drop_duplicates(["mmwr_year", "mmwr_week"])
+    return df.merge(raw, on=["mmwr_year", "mmwr_week"], how="left")
 
 
 def rolling_origin_eval(df: pd.DataFrame, horizon: int, alpha: float = 1.0, min_train: int = 40) -> HorizonEval:
@@ -295,6 +340,211 @@ def rolling_origin_eval(df: pd.DataFrame, horizon: int, alpha: float = 1.0, min_
         policy_thresholds=policy_thresholds,
         policy_alerts=policy_alerts,
     )
+
+
+def model_matrix(frame: pd.DataFrame, feature_set: str) -> np.ndarray:
+    week = frame["mmwr_week"].to_numpy(dtype=int)
+    parts = [seasonal_terms(week)]
+
+    if feature_set == "ar_seasonal":
+        parts.append(frame[["origin_outcome", "origin_outcome_lag1", "origin_outcome_lag2"]].to_numpy(dtype=float))
+    elif feature_set == "nonlinear_distributed_lag":
+        lagged_features: list[str] = []
+        for feature in FEATURES:
+            lagged_features.extend([feature, f"{feature}_lag1", f"{feature}_lag2"])
+        x = frame[lagged_features].to_numpy(dtype=float)
+        parts.extend([x, x ** 2])
+    elif feature_set == "current_climate":
+        parts.append(frame[FEATURES].to_numpy(dtype=float))
+    else:
+        raise ValueError(f"Unknown feature_set: {feature_set}")
+
+    return np.column_stack(parts)
+
+
+def rolling_ridge_comparator(
+    df: pd.DataFrame,
+    horizon: int,
+    model_name: str,
+    feature_set: str,
+    alpha: float = 1.0,
+    min_train: int = 40,
+) -> dict[str, float | int | str]:
+    d = build_horizon_frame(df, horizon)
+    if feature_set == "ar_seasonal":
+        d = d.dropna(subset=["origin_outcome", "origin_outcome_lag1", "origin_outcome_lag2"]).reset_index(drop=True)
+    elif feature_set == "nonlinear_distributed_lag":
+        lagged_features: list[str] = []
+        for feature in FEATURES:
+            lagged_features.extend([feature, f"{feature}_lag1", f"{feature}_lag2"])
+        d = d.dropna(subset=lagged_features).reset_index(drop=True)
+    y_true: list[float] = []
+    pred_model: list[float] = []
+    pred_base: list[float] = []
+
+    for i in range(min_train, len(d)):
+        train = d.iloc[:i].copy()
+        test = d.iloc[[i]].copy()
+        y_train = train["target_outcome"].to_numpy(dtype=float)
+        y_test = float(test["target_outcome"].iloc[0])
+
+        train_week = train["mmwr_week"].to_numpy(dtype=int)
+        test_week = test["mmwr_week"].to_numpy(dtype=int)
+        base_beta = harmonic_fit(train_week, y_train)
+        yhat_baseline = float(harmonic_predict(base_beta, test_week)[0])
+
+        x_train = model_matrix(train, feature_set=feature_set)
+        x_test = model_matrix(test, feature_set=feature_set)
+        model = ridge_fit(x_train, y_train, alpha=alpha)
+        yhat_model = float(ridge_predict(model, x_test)[0])
+
+        y_true.append(y_test)
+        pred_base.append(yhat_baseline)
+        pred_model.append(yhat_model)
+
+    return summarize_comparator(
+        model_name=model_name,
+        horizon=horizon,
+        y_true=np.array(y_true, dtype=float),
+        pred_model=np.array(pred_model, dtype=float),
+        pred_baseline=np.array(pred_base, dtype=float),
+    )
+
+
+def rolling_poisson_offset_comparator(
+    df: pd.DataFrame,
+    horizon: int,
+    min_train: int = 40,
+) -> dict[str, float | int | str]:
+    d = build_horizon_frame(df, horizon)
+    required = {"target_deaths", "target_pop_100k"}
+    if not required.issubset(d.columns):
+        return empty_comparator("poisson_offset_climate", horizon)
+
+    y_true: list[float] = []
+    pred_model: list[float] = []
+    pred_base: list[float] = []
+
+    for i in range(min_train, len(d)):
+        train = d.iloc[:i].copy()
+        test = d.iloc[[i]].copy()
+
+        y_train_counts = train["target_deaths"].to_numpy(dtype=float)
+        pop_train = train["target_pop_100k"].to_numpy(dtype=float) * 1000.0
+        pop_test = float(test["target_pop_100k"].iloc[0]) * 1000.0
+        y_test_rate = float(test["target_outcome"].iloc[0])
+        if np.any(pop_train <= 0) or pop_test <= 0:
+            continue
+
+        train_week = train["mmwr_week"].to_numpy(dtype=int)
+        test_week = test["mmwr_week"].to_numpy(dtype=int)
+        base_beta = harmonic_fit(train_week, train["target_outcome"].to_numpy(dtype=float))
+        yhat_baseline = float(harmonic_predict(base_beta, test_week)[0])
+
+        x_train = np.column_stack([seasonal_terms(train_week), train[FEATURES].to_numpy(dtype=float)])
+        x_test = np.column_stack([seasonal_terms(test_week), test[FEATURES].to_numpy(dtype=float)])
+        x_train = sm.add_constant(x_train, has_constant="add")
+        x_test = sm.add_constant(x_test, has_constant="add")
+
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                fit = sm.GLM(
+                    y_train_counts,
+                    x_train,
+                    family=sm.families.Poisson(),
+                    offset=np.log(pop_train),
+                ).fit(maxiter=100, disp=0)
+            mu = float(fit.predict(x_test, offset=np.log([pop_test]))[0])
+            yhat_model = (mu / pop_test) * 100000.0
+        except Exception:
+            yhat_model = float(np.nan)
+
+        if np.isfinite(yhat_model):
+            y_true.append(y_test_rate)
+            pred_base.append(yhat_baseline)
+            pred_model.append(yhat_model)
+
+    return summarize_comparator(
+        model_name="poisson_offset_climate",
+        horizon=horizon,
+        y_true=np.array(y_true, dtype=float),
+        pred_model=np.array(pred_model, dtype=float),
+        pred_baseline=np.array(pred_base, dtype=float),
+    )
+
+
+def empty_comparator(model_name: str, horizon: int) -> dict[str, float | int | str]:
+    return {
+        "model": model_name,
+        "horizon_weeks": int(horizon),
+        "mae": np.nan,
+        "rmse": np.nan,
+        "baseline_mae": np.nan,
+        "delta_vs_harmonic_baseline": np.nan,
+        "ci_lower": np.nan,
+        "ci_upper": np.nan,
+        "n_pred_weeks": 0,
+        "bootstrap": "moving_block",
+        "block_length": 0,
+    }
+
+
+def summarize_comparator(
+    model_name: str,
+    horizon: int,
+    y_true: np.ndarray,
+    pred_model: np.ndarray,
+    pred_baseline: np.ndarray,
+) -> dict[str, float | int | str]:
+    if len(y_true) == 0:
+        return empty_comparator(model_name, horizon)
+
+    abs_model = np.abs(y_true - pred_model)
+    abs_base = np.abs(y_true - pred_baseline)
+    improvement = abs_base - abs_model
+    block_len = select_block_length(len(improvement))
+    ci_l, ci_u = moving_block_bootstrap_ci(improvement, block_length=block_len)
+    return {
+        "model": model_name,
+        "horizon_weeks": int(horizon),
+        "mae": float(abs_model.mean()),
+        "rmse": float(np.sqrt(np.mean((y_true - pred_model) ** 2))),
+        "baseline_mae": float(abs_base.mean()),
+        "delta_vs_harmonic_baseline": float(improvement.mean()),
+        "ci_lower": ci_l,
+        "ci_upper": ci_u,
+        "n_pred_weeks": int(len(y_true)),
+        "bootstrap": "moving_block",
+        "block_length": int(block_len),
+    }
+
+
+def run_hardening_comparators(df: pd.DataFrame) -> pd.DataFrame:
+    rows: list[dict[str, float | int | str]] = []
+    for horizon in [1, 2, 3]:
+        rows.append(
+            rolling_ridge_comparator(
+                df,
+                horizon=horizon,
+                model_name="autoregressive_seasonal_ridge",
+                feature_set="ar_seasonal",
+                alpha=1.0,
+            )
+        )
+        rows.append(rolling_poisson_offset_comparator(df, horizon=horizon))
+        rows.append(
+            rolling_ridge_comparator(
+                df,
+                horizon=horizon,
+                model_name="quadratic_distributed_lag_ridge",
+                feature_set="nonlinear_distributed_lag",
+                alpha=10.0,
+            )
+        )
+    out = pd.DataFrame(rows)
+    out.to_csv("results/benchmarks/hardening_comparators.tsv", sep="\t", index=False)
+    return out
 
 
 def auc_binary(y_true: np.ndarray, y_score: np.ndarray) -> float:
@@ -781,6 +1031,7 @@ def main() -> int:
         raise FileNotFoundError("Missing results/analysis/analysis_table.tsv. Run preprocess first.")
 
     df = pd.read_csv(src, sep="\t")
+    df = merge_count_inputs_if_needed(df)
     df = df.sort_values(["mmwr_year", "mmwr_week"]).reset_index(drop=True)
 
     heat_mask = df["mmwr_week"].between(HEAT_SEASON_WEEK_MIN, HEAT_SEASON_WEEK_MAX)
@@ -921,6 +1172,7 @@ def main() -> int:
     run_reporting_lag_sensitivity(df)
     run_source_restriction_sensitivity(df, max_year=2020)
     run_sensitivity_analyses(df)
+    run_hardening_comparators(df)
 
     print("Analysis stage completed operational horizons + harmonic baseline + moving-block CI + online policies")
     return 0

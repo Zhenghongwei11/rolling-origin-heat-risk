@@ -134,10 +134,15 @@ def main() -> int:
         noaa_path = raw_dir / "noaa_daily_station.csv"
         noaa_raw.to_csv(noaa_path, index=False)
 
+    outcome_weekly_path = raw_dir / "cdc_weekly_outcome.csv"
     if snapshot_outcome_path.exists():
         print("Found snapshot data/raw/cdc_weekly_outcome.csv — skipping CDC WONDER fetch.")
         wonder_source = "SNAPSHOT"
         outcome_weekly = pd.read_csv(snapshot_outcome_path)
+        if "mmwr_year" not in outcome_weekly.columns and "iso_year" in outcome_weekly.columns:
+            outcome_weekly["mmwr_year"] = outcome_weekly["iso_year"]
+        if "mmwr_week" not in outcome_weekly.columns and "iso_week" in outcome_weekly.columns:
+            outcome_weekly["mmwr_week"] = outcome_weekly["iso_week"]
         n_outcome = len(outcome_weekly)
     else:
         print("Fetching CDC WONDER X30 weekly outcome data...")
@@ -152,21 +157,20 @@ def main() -> int:
             .assign(age_group="65plus", source=wonder_source)
         )
     def _mmwr_week_start(row: pd.Series) -> pd.Timestamp:
-        import datetime as dt
         approx = pd.Timestamp(int(row["mmwr_year"]), 1, 1) + pd.Timedelta(weeks=int(row["mmwr_week"]) - 1)
         sunday = approx - pd.Timedelta(days=(approx.weekday() + 1) % 7)
         return sunday
 
-    outcome_weekly["week_start"] = outcome_weekly.apply(_mmwr_week_start, axis=1)
+    if "week_start" not in outcome_weekly.columns:
+        outcome_weekly["week_start"] = outcome_weekly.apply(_mmwr_week_start, axis=1)
     outcome_weekly["iso_year"] = outcome_weekly["mmwr_year"]
     outcome_weekly["iso_week"] = outcome_weekly["mmwr_week"]
 
     outcome_cols = ["week_start", "iso_year", "iso_week", "age_group",
                     "deaths", "outcome_rate_per_100000", "source"]
-        outcome_weekly_path = raw_dir / "cdc_weekly_outcome.csv"
+    if not snapshot_outcome_path.exists():
         outcome_weekly[outcome_cols].to_csv(outcome_weekly_path, index=False)
         n_outcome = len(outcome_weekly)
-    outcome_weekly_path = raw_dir / "cdc_weekly_outcome.csv"
 
     write_tsv(
         Path("data/manifest.tsv"),
@@ -174,7 +178,6 @@ def main() -> int:
         [
             f"NOAA_GHCN_Daily\t{NOAA_DAILY_URL}\t{start_date}:{end_date}\t{sha256_file(noaa_path)}\tDaily-summaries {start_year}–{end_year} (TMAX/TMIN, 6 stations)",
             f"CDC_WONDER_X30\thttps://wonder.cdc.gov/\t{wonder_source}\t{sha256_file(outcome_weekly_path)}\tICD-10 X30 weekly outcome (age 65+; aggregated)",
-            "NWS_Storm_Events\thttps://www.ncdc.noaa.gov/stormevents/\tplanned_integration\tNA\tWill be integrated as separate fetch module",
         ],
     )
 
@@ -184,7 +187,6 @@ def main() -> int:
         retrieval_rows
         + [
             f"CDC_WONDER_X30\t{now}\thttps://wonder.cdc.gov/\t{wonder_source}\t{sha256_file(outcome_weekly_path)}\t{n_outcome}",
-            f"NWS_Storm_Events\t{now}\thttps://www.ncdc.noaa.gov/stormevents/\tplanned_integration\tNA\t0",
         ],
     )
 

@@ -1,17 +1,9 @@
 .DS_Store
 __pycache__/
 *.pyc
-
-# Local runs
+.pytest_cache/
 logs/
-tmp/
-
-# Local-only credentials (never commit)
+.env
 token
 *.pem
 *.key
-.env
-
-# Optional regenerated artifacts (kept in repo only when explicitly desired)
-data/raw/wonder_*.tsv
-

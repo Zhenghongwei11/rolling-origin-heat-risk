@@ -111,30 +111,40 @@ def main() -> int:
     cdc = pd.concat([cdc.reset_index(drop=True), mmwr_out[["mmwr_year", "mmwr_week"]]], axis=1)
     cdc["outcome_source"] = cdc["source"] if "source" in cdc.columns else "CDC_WONDER"
     cdc = cdc.dropna(subset=["mmwr_year", "mmwr_week", "outcome_rate_per_100000"]).copy()
+    if "deaths" in cdc.columns and "pop_100k" not in cdc.columns:
+        rate = pd.to_numeric(cdc["outcome_rate_per_100000"], errors="coerce")
+        deaths = pd.to_numeric(cdc["deaths"], errors="coerce")
+        population_persons = np.where(rate > 0, (deaths / rate) * 100000.0, np.nan)
+        cdc["pop_100k"] = population_persons / 1000.0
+
+    cdc_cols = ["mmwr_year", "mmwr_week", "week_start", "outcome_rate_per_100000", "outcome_source"]
+    for optional_col in ["deaths", "pop_100k"]:
+        if optional_col in cdc.columns:
+            cdc_cols.append(optional_col)
 
     analysis_table = weekly_climate.merge(
-        cdc[["mmwr_year", "mmwr_week", "week_start", "outcome_rate_per_100000", "outcome_source"]],
+        cdc[cdc_cols],
         on=["mmwr_year", "mmwr_week"],
         how="inner",
         suffixes=("", "_cdc"),
     )
     analysis_table["age_group"] = "65plus"
-    analysis_table = analysis_table[
-        [
-            "mmwr_year",
-            "mmwr_week",
-            "week_start_cdc",
-            "age_group",
-            "outcome_rate_per_100000",
-            "heat_index_pwmean",
-            "cdd90_pw",
-            "non_cooling_nights_pw",
-            "nws_advisory_days_pw",
-            "n_stations",
-            "n_daily_records",
-            "outcome_source",
-        ]
-    ].rename(columns={"week_start_cdc": "week_start"})
+    analysis_cols = [
+        "mmwr_year",
+        "mmwr_week",
+        "week_start_cdc",
+        "age_group",
+        "outcome_rate_per_100000",
+        "heat_index_pwmean",
+        "cdd90_pw",
+        "non_cooling_nights_pw",
+        "nws_advisory_days_pw",
+        "n_stations",
+        "n_daily_records",
+        "outcome_source",
+    ]
+    analysis_cols.extend([c for c in ["deaths", "pop_100k"] if c in analysis_table.columns])
+    analysis_table = analysis_table[analysis_cols].rename(columns={"week_start_cdc": "week_start"})
     analysis_table.to_csv("results/analysis/analysis_table.tsv", sep="\t", index=False)
 
     dataset_summary = pd.DataFrame(

@@ -1,16 +1,14 @@
 # Compute plan
 
 ## Expected hardware
-- CPU: 4 cores (8 recommended)
-- RAM: 8 GB (16 recommended)
-- Disk: ~2 GB free
+- CPU: 4 cores recommended.
+- RAM: 8 GB recommended.
+- Disk: <2 GB for the included snapshot workflow.
 
-## Expected runtime (typical laptop)
-- `stage_preprocess.py`: seconds
-- `stage_analysis.py`: ~1 minute (bootstrap dominates)
-- `stage_figures.py`: seconds to ~1 minute (PDF/PNG export)
+## Expected runtime
+- `stage_preprocess.py`: seconds.
+- `stage_analysis.py`: approximately 1 minute on a typical laptop.
+- `stage_figures.py`: seconds to 1 minute depending on graphics backend.
 
-## Notes
-- This repo ships snapshot inputs under `data/raw/` to allow offline reproduction of analysis and figures.
-- Optional refresh via `make fetch` depends on outbound HTTPS access and (for CDC WONDER) may require interactive export depending on access constraints.
-
+## Data refresh
+The default reproduction path uses included public-data snapshots. Optional `make fetch` refreshes NOAA data programmatically and uses included CDC WONDER snapshots when present.

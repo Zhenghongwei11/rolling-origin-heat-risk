@@ -1,6 +1,7 @@
 figure_panel	script_path	anchor_tables
 Fig1	scripts/pipeline/stage_figures.py	plots/publication/svg/fig1_workflow.svg
 Fig2	scripts/pipeline/stage_figures.py	results/benchmarks/forecast_eval_paired.tsv
-Fig3	scripts/pipeline/stage_figures.py	results/benchmarks/expected_cost.tsv; results/benchmarks/policy_thresholds.tsv
+Fig3	scripts/pipeline/stage_figures.py	results/benchmarks/hardening_comparators.tsv
+Fig4	scripts/pipeline/stage_figures.py	results/benchmarks/expected_cost.tsv; results/benchmarks/policy_thresholds.tsv
 FigS1	scripts/pipeline/stage_figures.py	data/raw/noaa_daily_station.csv
 FigS2	scripts/pipeline/stage_figures.py	results/benchmarks/expected_cost.tsv

@@ -3,7 +3,7 @@
 ## Primary analysis window
 - Time unit: CDC MMWR week.
 - Primary season: MMWR weeks 18–39.
-- Population: US adults aged ≥65 years.
+- Population: US adults aged 65 years and older.
 - Outcome: weekly ICD-10 X30 heat-related mortality rate per 100,000.
 
 ## Forecast evaluation

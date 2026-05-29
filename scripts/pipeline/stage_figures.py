@@ -62,7 +62,7 @@ def plot_fig2_mae_improvement(forecast_paired: pd.DataFrame) -> None:
                 ecolor="#117A65", elinewidth=2, capsize=5, markersize=9)
 
     ax.set_xlabel("Lead time")
-    ax.set_ylabel("Paired MAE difference (per 100,000; baseline − ridge)")
+    ax.set_ylabel("Paired MAE difference\n(per 100,000; baseline minus ridge)")
     ax.set_xticks([1, 2, 3])
     ax.set_xticklabels(["1 week", "2 weeks", "3 weeks"])
     ax.spines[["top", "right"]].set_visible(False)

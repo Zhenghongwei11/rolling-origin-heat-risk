@@ -22,7 +22,7 @@ The command regenerates:
 
 The repository includes compact public-data snapshots under `data/raw/`:
 
-- `cdc_weekly_outcome.csv`: weekly aggregated ICD-10 X30 heat-related mortality outcome for adults aged ≥65 years.
+- `cdc_weekly_outcome.csv`: weekly aggregated ICD-10 X30 heat-related mortality outcome for adults aged 65 years and older.
 - `noaa_daily_station.csv`: NOAA GHCN-D daily TMAX/TMIN records for six weather stations with fixed population weights.
 
 Original public data sources and access notes are listed in `docs/DATA_MANIFEST.tsv`.

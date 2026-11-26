@@ -1,0 +1,30 @@
+{
+  "training_source_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "evaluation_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "training_outcome_lag_months": 9,
+  "threshold_quantile": 0.9,
+  "compared_region_week_pairs": 616,
+  "sources": {
+    "underlying_x30": {
+      "file": "wonder_x30_conus_regions_2018_2025.tsv",
+      "sha256": "65f122375c7cdbf980ba6a28faae1ed690d07a507dfc03e2eefd039c9c98e09e"
+    },
+    "any_mention_x30_or_t67": {
+      "file": "wonder_mcod_x30_or_t67_conus_regions_2018_2024.tsv",
+      "sha256": "4f91314f739cd8cc8a71e63d36b69df26db436a4595734751d9ed3cd5edf9564"
+    }
+  }
+}

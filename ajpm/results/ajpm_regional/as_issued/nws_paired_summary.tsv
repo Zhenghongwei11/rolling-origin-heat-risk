@@ -1,0 +1,29 @@
+model	weeks	high_weeks	episodes_with_known_onset	alerts	onsets_captured	high_weeks_alerted	other_high_week_alerts	alerts_in_low_mortality_weeks	region	year	onsets_missed
+nws_action_at_cutoff	132	44	10	77	8	38	30	39	South and West	2022–2024	2
+season_trend	132	44	10	18	1	10	9	8	South and West	2022–2024	9
+season_trend_forecast_tmax	132	44	10	15	3	13	10	2	South and West	2022–2024	7
+season_trend_prior_tmax	132	44	10	17	1	15	14	2	South and West	2022–2024	9
+nws_action_at_cutoff	22	10	1	11	1	7	6	4	South	2022	0
+season_trend	22	10	1	3	0	3	3	0	South	2022	1
+season_trend_forecast_tmax	22	10	1	3	1	3	2	0	South	2022	0
+season_trend_prior_tmax	22	10	1	3	0	3	3	0	South	2022	1
+nws_action_at_cutoff	22	11	1	13	1	11	10	2	South	2023	0
+season_trend	22	11	1	3	0	3	3	0	South	2023	1
+season_trend_forecast_tmax	22	11	1	3	0	3	3	0	South	2023	1
+season_trend_prior_tmax	22	11	1	3	0	3	3	0	South	2023	1
+nws_action_at_cutoff	22	4	3	14	2	3	1	11	South	2024	1
+season_trend	22	4	3	3	0	0	0	3	South	2024	3
+season_trend_forecast_tmax	22	4	3	3	1	1	0	2	South	2024	2
+season_trend_prior_tmax	22	4	3	3	1	2	1	1	South	2024	2
+nws_action_at_cutoff	22	6	3	14	2	5	3	9	West	2022	1
+season_trend	22	6	3	3	0	2	2	1	West	2022	3
+season_trend_forecast_tmax	22	6	3	0	0	0	0	0	West	2022	3
+season_trend_prior_tmax	22	6	3	2	0	2	2	0	West	2022	3
+nws_action_at_cutoff	22	6	1	12	1	6	5	6	West	2023	0
+season_trend	22	6	1	3	0	0	0	3	West	2023	1
+season_trend_forecast_tmax	22	6	1	3	1	3	2	0	West	2023	0
+season_trend_prior_tmax	22	6	1	3	0	3	3	0	West	2023	1
+nws_action_at_cutoff	22	7	1	13	1	6	5	7	West	2024	0
+season_trend	22	7	1	3	1	2	1	1	West	2024	0
+season_trend_forecast_tmax	22	7	1	3	0	3	3	0	West	2024	1
+season_trend_prior_tmax	22	7	1	3	0	2	2	1	West	2024	1

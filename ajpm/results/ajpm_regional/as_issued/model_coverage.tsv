@@ -1,0 +1,9 @@
+region	year	target_weeks	forecast_weeks	paired_weeks	calibration_weeks	training_years	threshold_low	threshold_high
+South	2021	22	22	0	0	2	10	10
+South	2022	22	22	22	22	3	10	10
+South	2023	22	22	22	44	4	10	10
+South	2024	22	22	22	66	5	17	17
+West	2021	22	22	0	0	2	17	17
+West	2022	22	22	22	22	3	20	20
+West	2023	22	22	22	44	4	23	23
+West	2024	22	22	22	66	5	28	28

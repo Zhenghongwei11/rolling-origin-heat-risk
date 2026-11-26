@@ -1,5 +1,13 @@
 # Rolling-Origin Heat Risk
 
+## Weekly heat mortality alerts and outreach
+
+Release v1.1.0 adds the [weekly study reproducibility package](ajpm/README.md). It includes the national MMWR benchmark and its held-out 2025 evaluation, the regional comparison with archived National Weather Service products, the 2021-calibrated outreach replay, and frozen 2026 decisions without outcomes.
+
+Download the canonical ZIP and checksum from the [v1.1.0 release](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.1.0). The earlier analysis remains available at [v1.0.5](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.0.5).
+
+## Earlier rolling-origin analysis
+
 This repository contains a reproducibility package for a rolling-origin evaluation of climate-signal integration for short-horizon heat-related mortality early warning in US adults aged 65 years and older.
 
 The public repository is intentionally limited to data snapshots, analysis code, derived tables, and figure-generation code. Manuscript drafts, submission files, audit notes, and local credentials are not part of this repository.

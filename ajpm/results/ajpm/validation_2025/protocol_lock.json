@@ -1,0 +1,13 @@
+{
+  "locked_at_utc": "2026-11-22T00:45:27.463148+00:00",
+  "sha256": {
+    "openspec/changes/update-ajpm-weekly-heat-warning/design.md": "e21022c952684ea7e1d74146aa733364b24c5711f48b5c31aeb4241e9c74f65d",
+    "scripts/pipeline/validate_ajpm_2025.py": "8a8a81ae716fef08eb0e8e68e811837c19e2aa6032e2b5dff17195125e0e0fe5",
+    "scripts/pipeline/ajpm_weekly_input.py": "1046773ade30a7e6dc4e05c49aba93ce6902b38316aaf536e44fe3afcf29d0ed",
+    "scripts/pipeline/stage_ajpm_weekly.py": "5db3549a049a14f19eb7ba613fa3360b38c8fa3a507be9474e31549fcb17f3ea",
+    "scripts/pipeline/stage_analysis.py": "0bc5642270b11b1fb0ea57819f3ff71276c7db1dd774c6bc164b8c166f7a66b6",
+    "scripts/pipeline/stage_preprocess.py": "ff32b51065a82462275f033d41685ec19142e1b56449369bb2deb7c971b820c0",
+    "data/raw/ajpm/wonder_x30_65plus_mmwr_week.tsv": "233958f07e6776ba695944ed1f75b677925410b97447948f972ad60b234f9916",
+    "data/raw/noaa_daily_station.csv": "cdacb75bc6482f3df513a91707a3624f094a17edd84e96bd5d5b29d7945a40f5"
+  }
+}

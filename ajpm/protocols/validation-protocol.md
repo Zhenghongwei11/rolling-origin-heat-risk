@@ -1,0 +1,17 @@
+## Independent evaluation window
+
+Evaluate the 2026 heat season first. The first planned outcome snapshot is the first CDC WONDER weekly release on or after April 15, 2027 that includes week 39 beyond the published 24-week external-cause delay. A preflight may count identifiable starts in common NWS candidate weeks without computing policy-specific capture. If there are fewer than eight such starts or the analysis inputs are incomplete, include the consecutive 2027 season under the same rules. The final reporting checkpoint is May 1, 2028. Report data coverage and an inconclusive result if the event floor or release criteria are unmet at that checkpoint. Run the policy-specific held-out comparison once at the applicable analysis checkpoint. Keep the 2025 mortality records outside calibration and evaluation for this comparison.
+
+The eight-event floor limits a single start to 12.5 percentage points in the candidate-week capture denominator. It is a reporting threshold for this pilot. Report the small event count and season-specific paired differences alongside the pooled estimate.
+
+## Locked predictors and rules
+
+Keep the study geography, mortality definition, issuance time, archive criteria and three-slot cap in the [design](design.md). Fit the region-specific interval-censored Poisson model once with eligible 2018–2024 development counts and observed target-week Tmax. Freeze coefficients, scaling, seasonal climatology and the historical 90th-percentile outcome threshold for each region. Apply that model to the archived 2022–2024 forecast temperatures to calibrate the policy risk percentiles on the same prediction scale used for the held-out forecasts. Derive both policies' thresholds and coverage ranks from the verified 2022–2024 common decision inputs. The frozen model cannot consume 2026 or 2027 mortality records to make a prediction.
+
+Require a verified calendar of 22 common forecast and NWS input weeks to include a region-season in the confirmatory comparison. Preserve missing S3 or notice inputs and unknown mortality status in the audit. A zero NWS coverage value requires evidence that the archive was checked at the scheduled cutoff. If an outcome week or its preceding week cannot establish a start, carry the unknown status into the ledger and denominators. Preserve all available weeks and report attrition before applying the event floor.
+
+## Primary result
+
+Compare the number of identifiable episode starts selected by the two policies among common candidate weeks. Also report overall episode capture, the counts captured only by one policy, weeks selected, and which region-seasons account for differences. Use the total eligible candidate starts as the paired capture-rate denominator. Report low-mortality, continuing-high and unknown-outcome selections separately. Display the paired result by calendar season and report how large a change one event makes in the pooled rate. Use the explicitly limited number of seasons in interpreting stability and avoid an asymptotic significance claim from the pilot.
+
+Treat two or more net additional starts with no greater expenditure of slots within each evaluated region-season as a practical signal worth further study. An estimate meeting this rule remains an estimate for the observed public-health scenario. Report null, unfavorable and imprecise results under the same outcome and candidate definitions.

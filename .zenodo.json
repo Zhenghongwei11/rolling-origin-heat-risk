@@ -1,7 +1,7 @@
 {
-  "title": "Rolling-Origin Heat Risk: reproducibility package",
+  "title": "Rolling-Origin Heat Risk: weekly mortality alerts and outreach reproducibility package",
   "upload_type": "software",
-  "description": "Code, public-data snapshots, derived tables, and publication figures for a rolling-origin evaluation of climate-signal integration for short-horizon heat-related mortality early warning in older adults.",
+  "description": "Reproducibility software for weekly heat mortality alerts and simulated outreach allocation for older adults in the United States. This version adds native weekly national development and held-out 2025 validation, historic South and West comparisons with NOAA forecasts and NWS heat products, matched-capacity outreach replay, and outcome-free frozen 2026 decisions. The ajpm directory contains code, aggregate input and result tables, tests, and reproduction instructions.",
   "creators": [
     {
       "name": "Zheng, Hongwei",
@@ -15,5 +15,6 @@
     "rolling-origin evaluation",
     "environmental epidemiology",
     "public health"
-  ]
+  ],
+  "version": "v1.1.0"
 }

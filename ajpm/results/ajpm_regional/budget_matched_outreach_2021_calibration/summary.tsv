@@ -1,0 +1,18 @@
+weeks	common_input_weeks	missing_weather_weeks	missing_nws_weeks	unknown_high_weeks	candidate_weeks	common_starts	candidate_starts	unknown_onset_weeks	both_starts	nws_only_unique_starts	nws_plus_mortality_unique_starts	neither_starts	paired_start_difference	paired_capture_rate_difference	candidate_capture_rate_difference	both_selected_weeks	nws_only_unique_weeks	nws_plus_mortality_unique_weeks	discordant_selection_weeks	nws_only_slots	nws_only_starts	nws_only_low_weeks	nws_only_continuing_high_weeks	nws_only_unknown_onset_weeks	nws_plus_mortality_slots	nws_plus_mortality_starts	nws_plus_mortality_low_weeks	nws_plus_mortality_continuing_high_weeks	nws_plus_mortality_unknown_onset_weeks	comparison	region	season	nws_budget_candidate_ceiling
+88	88	0	0	0	52	6	5	0	3	1	0	2	-1	-0.16666666666666666	-0.2	6	5	5	10	11	4	1	6	0	11	3	2	6	0	original_2023_2024	South and West	pooled	5
+22	22	0	0	0	13	1	1	0	0	1	0	0	-1	-1.0	-1.0	2	1	1	2	3	1	0	2	0	3	0	0	3	0	original_2023_2024	South	2023	1
+22	22	0	0	0	14	3	2	0	1	0	0	2	0	0.0	0.0	1	1	1	2	2	1	1	0	0	2	1	1	0	0	original_2023_2024	South	2024	2
+22	22	0	0	0	12	1	1	0	1	0	0	0	0	0.0	0.0	2	1	1	2	3	1	0	2	0	3	1	0	2	0	original_2023_2024	West	2023	1
+22	22	0	0	0	13	1	1	0	1	0	0	0	0	0.0	0.0	1	2	2	4	3	1	0	2	0	3	1	1	1	0	original_2023_2024	West	2024	1
+88	88	0	0	0	52	6	5	0	4	0	0	2	0	0.0	0.0	7	4	5	9	11	4	1	6	0	12	4	3	5	0	extended_2023_2024	South and West	pooled	5
+22	22	0	0	0	13	1	1	0	1	0	0	0	0	0.0	0.0	3	0	0	0	3	1	0	2	0	3	1	0	2	0	extended_2023_2024	South	2023	1
+22	22	0	0	0	14	3	2	0	1	0	0	2	0	0.0	0.0	1	1	2	3	2	1	1	0	0	3	1	2	0	0	extended_2023_2024	South	2024	2
+22	22	0	0	0	12	1	1	0	1	0	0	0	0	0.0	0.0	2	1	1	2	3	1	0	2	0	3	1	0	2	0	extended_2023_2024	West	2023	1
+22	22	0	0	0	13	1	1	0	1	0	0	0	0	0.0	0.0	1	2	2	4	3	1	0	2	0	3	1	1	1	0	extended_2023_2024	West	2024	1
+132	132	0	0	0	77	10	8	0	5	1	1	3	0	0.0	0.0	10	7	7	14	17	6	2	9	0	17	6	3	8	0	extended_2022_2024	South and West	pooled	8
+22	22	0	0	0	11	1	1	0	1	0	0	0	0	0.0	0.0	2	1	1	2	3	1	0	2	0	3	1	0	2	0	extended_2022_2024	South	2022	1
+22	22	0	0	0	13	1	1	0	1	0	0	0	0	0.0	0.0	3	0	0	0	3	1	0	2	0	3	1	0	2	0	extended_2022_2024	South	2023	1
+22	22	0	0	0	14	3	2	0	1	0	0	2	0	0.0	0.0	1	1	2	3	2	1	1	0	0	3	1	2	0	0	extended_2022_2024	South	2024	2
+22	22	0	0	0	14	3	2	0	0	1	1	1	0	0.0	0.0	1	2	1	3	3	1	1	1	0	2	1	0	1	0	extended_2022_2024	West	2022	2
+22	22	0	0	0	12	1	1	0	1	0	0	0	0	0.0	0.0	2	1	1	2	3	1	0	2	0	3	1	0	2	0	extended_2022_2024	West	2023	1
+22	22	0	0	0	13	1	1	0	1	0	0	0	0	0.0	0.0	1	2	2	4	3	1	0	2	0	3	1	1	1	0	extended_2022_2024	West	2024	1

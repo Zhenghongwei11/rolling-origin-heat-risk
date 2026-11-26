@@ -1,0 +1,6 @@
+-r requirements.txt
+requests
+rasterio==1.4.3
+pyarrow==25.0.1
+shapely==2.1.2
+pyshp==3.0.3

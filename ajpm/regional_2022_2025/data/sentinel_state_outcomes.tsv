@@ -1,0 +1,353 @@
+state	mmwr_year	mmwr_week	state_deaths	state_status
+Arizona	2022	18		suppressed
+Arizona	2022	19	0.0	observed
+Arizona	2022	20		suppressed
+Arizona	2022	21		suppressed
+Arizona	2022	22		suppressed
+Arizona	2022	23	13.0	observed
+Arizona	2022	24	23.0	observed
+Arizona	2022	25		suppressed
+Arizona	2022	26		suppressed
+Arizona	2022	27		suppressed
+Arizona	2022	28	30.0	observed
+Arizona	2022	29	35.0	observed
+Arizona	2022	30	11.0	observed
+Arizona	2022	31		suppressed
+Arizona	2022	32		suppressed
+Arizona	2022	33		suppressed
+Arizona	2022	34		suppressed
+Arizona	2022	35	12.0	observed
+Arizona	2022	36	14.0	observed
+Arizona	2022	37		suppressed
+Arizona	2022	38		suppressed
+Arizona	2022	39		suppressed
+Arizona	2023	18		suppressed
+Arizona	2023	19	0.0	observed
+Arizona	2023	20		suppressed
+Arizona	2023	21		suppressed
+Arizona	2023	22	0.0	observed
+Arizona	2023	23		suppressed
+Arizona	2023	24		suppressed
+Arizona	2023	25		suppressed
+Arizona	2023	26		suppressed
+Arizona	2023	27	14.0	observed
+Arizona	2023	28	37.0	observed
+Arizona	2023	29	88.0	observed
+Arizona	2023	30	47.0	observed
+Arizona	2023	31	35.0	observed
+Arizona	2023	32	26.0	observed
+Arizona	2023	33	12.0	observed
+Arizona	2023	34		suppressed
+Arizona	2023	35	17.0	observed
+Arizona	2023	36		suppressed
+Arizona	2023	37		suppressed
+Arizona	2023	38		suppressed
+Arizona	2023	39		suppressed
+Arizona	2024	18		suppressed
+Arizona	2024	19	0.0	observed
+Arizona	2024	20		suppressed
+Arizona	2024	21		suppressed
+Arizona	2024	22		suppressed
+Arizona	2024	23	10.0	observed
+Arizona	2024	24	17.0	observed
+Arizona	2024	25	15.0	observed
+Arizona	2024	26	25.0	observed
+Arizona	2024	27	37.0	observed
+Arizona	2024	28	53.0	observed
+Arizona	2024	29	51.0	observed
+Arizona	2024	30	32.0	observed
+Arizona	2024	31	16.0	observed
+Arizona	2024	32	22.0	observed
+Arizona	2024	33		suppressed
+Arizona	2024	34		suppressed
+Arizona	2024	35	16.0	observed
+Arizona	2024	36	11.0	observed
+Arizona	2024	37		suppressed
+Arizona	2024	38		suppressed
+Arizona	2024	39		suppressed
+Arizona	2025	18		suppressed
+Arizona	2025	19	0.0	observed
+Arizona	2025	20	0.0	observed
+Arizona	2025	21		suppressed
+Arizona	2025	22		suppressed
+Arizona	2025	23		suppressed
+Arizona	2025	24	10.0	observed
+Arizona	2025	25	14.0	observed
+Arizona	2025	26		suppressed
+Arizona	2025	27	30.0	observed
+Arizona	2025	28	24.0	observed
+Arizona	2025	29	20.0	observed
+Arizona	2025	30	10.0	observed
+Arizona	2025	31	12.0	observed
+Arizona	2025	32	27.0	observed
+Arizona	2025	33	32.0	observed
+Arizona	2025	34	20.0	observed
+Arizona	2025	35	13.0	observed
+Arizona	2025	36		suppressed
+Arizona	2025	37		suppressed
+Arizona	2025	38		suppressed
+Arizona	2025	39		suppressed
+California	2022	18	0.0	observed
+California	2022	19	0.0	observed
+California	2022	20		suppressed
+California	2022	21	0.0	observed
+California	2022	22		suppressed
+California	2022	23		suppressed
+California	2022	24		suppressed
+California	2022	25		suppressed
+California	2022	26		suppressed
+California	2022	27		suppressed
+California	2022	28		suppressed
+California	2022	29		suppressed
+California	2022	30		suppressed
+California	2022	31		suppressed
+California	2022	32		suppressed
+California	2022	33		suppressed
+California	2022	34		suppressed
+California	2022	35		suppressed
+California	2022	36		suppressed
+California	2022	37		suppressed
+California	2022	38		suppressed
+California	2022	39		suppressed
+California	2023	18		suppressed
+California	2023	19	0.0	observed
+California	2023	20	0.0	observed
+California	2023	21		suppressed
+California	2023	22	0.0	observed
+California	2023	23	0.0	observed
+California	2023	24	0.0	observed
+California	2023	25	0.0	observed
+California	2023	26		suppressed
+California	2023	27		suppressed
+California	2023	28		suppressed
+California	2023	29	13.0	observed
+California	2023	30		suppressed
+California	2023	31	0.0	observed
+California	2023	32		suppressed
+California	2023	33		suppressed
+California	2023	34		suppressed
+California	2023	35		suppressed
+California	2023	36		suppressed
+California	2023	37		suppressed
+California	2023	38	0.0	observed
+California	2023	39	0.0	observed
+California	2024	18		suppressed
+California	2024	19		suppressed
+California	2024	20	0.0	observed
+California	2024	21		suppressed
+California	2024	22	0.0	observed
+California	2024	23	0.0	observed
+California	2024	24	0.0	observed
+California	2024	25		suppressed
+California	2024	26		suppressed
+California	2024	27	13.0	observed
+California	2024	28	21.0	observed
+California	2024	29	10.0	observed
+California	2024	30		suppressed
+California	2024	31		suppressed
+California	2024	32		suppressed
+California	2024	33	0.0	observed
+California	2024	34	0.0	observed
+California	2024	35		suppressed
+California	2024	36		suppressed
+California	2024	37		suppressed
+California	2024	38		suppressed
+California	2024	39		suppressed
+California	2025	18		suppressed
+California	2025	19		suppressed
+California	2025	20	0.0	observed
+California	2025	21		suppressed
+California	2025	22		suppressed
+California	2025	23		suppressed
+California	2025	24	0.0	observed
+California	2025	25		suppressed
+California	2025	26		suppressed
+California	2025	27		suppressed
+California	2025	28		suppressed
+California	2025	29		suppressed
+California	2025	30	0.0	observed
+California	2025	31		suppressed
+California	2025	32		suppressed
+California	2025	33		suppressed
+California	2025	34	0.0	observed
+California	2025	35		suppressed
+California	2025	36		suppressed
+California	2025	37	0.0	observed
+California	2025	38		suppressed
+California	2025	39		suppressed
+Florida	2022	18	0.0	observed
+Florida	2022	19	0.0	observed
+Florida	2022	20	0.0	observed
+Florida	2022	21		suppressed
+Florida	2022	22	0.0	observed
+Florida	2022	23	0.0	observed
+Florida	2022	24		suppressed
+Florida	2022	25		suppressed
+Florida	2022	26	0.0	observed
+Florida	2022	27	0.0	observed
+Florida	2022	28		suppressed
+Florida	2022	29		suppressed
+Florida	2022	30	0.0	observed
+Florida	2022	31	0.0	observed
+Florida	2022	32	0.0	observed
+Florida	2022	33	0.0	observed
+Florida	2022	34		suppressed
+Florida	2022	35		suppressed
+Florida	2022	36	0.0	observed
+Florida	2022	37	0.0	observed
+Florida	2022	38	0.0	observed
+Florida	2022	39	0.0	observed
+Florida	2023	18	0.0	observed
+Florida	2023	19	0.0	observed
+Florida	2023	20		suppressed
+Florida	2023	21	0.0	observed
+Florida	2023	22	0.0	observed
+Florida	2023	23	0.0	observed
+Florida	2023	24	0.0	observed
+Florida	2023	25	0.0	observed
+Florida	2023	26		suppressed
+Florida	2023	27		suppressed
+Florida	2023	28		suppressed
+Florida	2023	29		suppressed
+Florida	2023	30		suppressed
+Florida	2023	31		suppressed
+Florida	2023	32		suppressed
+Florida	2023	33		suppressed
+Florida	2023	34		suppressed
+Florida	2023	35		suppressed
+Florida	2023	36	0.0	observed
+Florida	2023	37		suppressed
+Florida	2023	38		suppressed
+Florida	2023	39	0.0	observed
+Florida	2024	18		suppressed
+Florida	2024	19	0.0	observed
+Florida	2024	20	0.0	observed
+Florida	2024	21		suppressed
+Florida	2024	22		suppressed
+Florida	2024	23	0.0	observed
+Florida	2024	24	0.0	observed
+Florida	2024	25		suppressed
+Florida	2024	26	0.0	observed
+Florida	2024	27		suppressed
+Florida	2024	28		suppressed
+Florida	2024	29		suppressed
+Florida	2024	30		suppressed
+Florida	2024	31		suppressed
+Florida	2024	32		suppressed
+Florida	2024	33		suppressed
+Florida	2024	34		suppressed
+Florida	2024	35		suppressed
+Florida	2024	36	0.0	observed
+Florida	2024	37		suppressed
+Florida	2024	38		suppressed
+Florida	2024	39		suppressed
+Florida	2025	18		suppressed
+Florida	2025	19	0.0	observed
+Florida	2025	20	0.0	observed
+Florida	2025	21		suppressed
+Florida	2025	22	0.0	observed
+Florida	2025	23	0.0	observed
+Florida	2025	24	0.0	observed
+Florida	2025	25		suppressed
+Florida	2025	26	0.0	observed
+Florida	2025	27	0.0	observed
+Florida	2025	28		suppressed
+Florida	2025	29		suppressed
+Florida	2025	30	0.0	observed
+Florida	2025	31		suppressed
+Florida	2025	32		suppressed
+Florida	2025	33		suppressed
+Florida	2025	34		suppressed
+Florida	2025	35		suppressed
+Florida	2025	36		suppressed
+Florida	2025	37		suppressed
+Florida	2025	38	0.0	observed
+Florida	2025	39		suppressed
+Texas	2022	18	0.0	observed
+Texas	2022	19	0.0	observed
+Texas	2022	20		suppressed
+Texas	2022	21		suppressed
+Texas	2022	22		suppressed
+Texas	2022	23		suppressed
+Texas	2022	24		suppressed
+Texas	2022	25		suppressed
+Texas	2022	26		suppressed
+Texas	2022	27		suppressed
+Texas	2022	28	16.0	observed
+Texas	2022	29	14.0	observed
+Texas	2022	30		suppressed
+Texas	2022	31		suppressed
+Texas	2022	32		suppressed
+Texas	2022	33		suppressed
+Texas	2022	34		suppressed
+Texas	2022	35	0.0	observed
+Texas	2022	36	0.0	observed
+Texas	2022	37	0.0	observed
+Texas	2022	38		suppressed
+Texas	2022	39		suppressed
+Texas	2023	18	0.0	observed
+Texas	2023	19	0.0	observed
+Texas	2023	20	0.0	observed
+Texas	2023	21		suppressed
+Texas	2023	22	0.0	observed
+Texas	2023	23		suppressed
+Texas	2023	24		suppressed
+Texas	2023	25	28.0	observed
+Texas	2023	26	13.0	observed
+Texas	2023	27		suppressed
+Texas	2023	28	10.0	observed
+Texas	2023	29	11.0	observed
+Texas	2023	30	16.0	observed
+Texas	2023	31	20.0	observed
+Texas	2023	32	24.0	observed
+Texas	2023	33	25.0	observed
+Texas	2023	34	17.0	observed
+Texas	2023	35		suppressed
+Texas	2023	36		suppressed
+Texas	2023	37		suppressed
+Texas	2023	38		suppressed
+Texas	2023	39		suppressed
+Texas	2024	18	0.0	observed
+Texas	2024	19		suppressed
+Texas	2024	20	0.0	observed
+Texas	2024	21		suppressed
+Texas	2024	22		suppressed
+Texas	2024	23		suppressed
+Texas	2024	24		suppressed
+Texas	2024	25		suppressed
+Texas	2024	26		suppressed
+Texas	2024	27		suppressed
+Texas	2024	28	17.0	observed
+Texas	2024	29		suppressed
+Texas	2024	30		suppressed
+Texas	2024	31		suppressed
+Texas	2024	32		suppressed
+Texas	2024	33	10.0	observed
+Texas	2024	34	10.0	observed
+Texas	2024	35		suppressed
+Texas	2024	36	0.0	observed
+Texas	2024	37		suppressed
+Texas	2024	38		suppressed
+Texas	2024	39	0.0	observed
+Texas	2025	18		suppressed
+Texas	2025	19		suppressed
+Texas	2025	20		suppressed
+Texas	2025	21	0.0	observed
+Texas	2025	22		suppressed
+Texas	2025	23	0.0	observed
+Texas	2025	24		suppressed
+Texas	2025	25		suppressed
+Texas	2025	26		suppressed
+Texas	2025	27		suppressed
+Texas	2025	28		suppressed
+Texas	2025	29		suppressed
+Texas	2025	30		suppressed
+Texas	2025	31		suppressed
+Texas	2025	32		suppressed
+Texas	2025	33		suppressed
+Texas	2025	34	0.0	observed
+Texas	2025	35		suppressed
+Texas	2025	36		suppressed
+Texas	2025	37		suppressed
+Texas	2025	38		suppressed
+Texas	2025	39	0.0	observed

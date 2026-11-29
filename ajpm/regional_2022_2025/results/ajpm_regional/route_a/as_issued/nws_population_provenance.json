@@ -1,0 +1,27 @@
+{
+  "source_sha256": {
+    "census_2020_block_internal_points.parquet": "3e821a1d4715fc3b803304adeb365de31e5b6a0187e79b492229b172dde4d2b3",
+    "census_2020_block_geography_sources.tsv": "8d2407b705ca83d8b6238a579b8f5205afc8611825dc9ac53f73f782eedaf3cd",
+    "nws_weekly_notice_ledger.tsv.gz": "1a1dd57cafacd7cb406fed7bfd01262e1a87b1b7182038140a056d544f6bb9fe",
+    "nws_2022_geometry_coverage.tsv": "c15ad4108ea69d039ff35c3366c5893172908efae7fa7056239cdc7883264ff7",
+    "nws_2023_2024_zone_date_audit.tsv": "95c0e9f730fee455f07d132c239a76e3c7a0a2eda171dfa7c491661e459b583c",
+    "nws_weekly_notice_counts.tsv": "99ae33ad094964c102427b3e55c7f8257201e6ad3555acb4d3e408455c15a3ce",
+    "census_2020_p12_coverage.tsv": "87c90aa8bb37009376ffaae1df83f2fcf530282a02f85760e90c1c3944e38ea9",
+    "model_ledger.tsv": "b5898eeecc1dbc29fd8220839ed73ea98cc7a2f1bb07c77f45e6939e393a844e",
+    "census_2020_states_esri.geojson": "36e67fefff5519b2ab55ddc345badcd576cdc83ee58c22a06411275b88e70c35"
+  },
+  "software": {
+    "shapely": "2.1.2",
+    "geos": "3.13.1",
+    "rasterio": "1.4.3",
+    "gdal": "3.9.3"
+  },
+  "block_point_crs": "EPSG:4269",
+  "output_sha256": {
+    "nws_paired_weeks.tsv": "ca8dcbd5953f8c288609142236a26a8b4c7ce041102f683e64c303a73e53df51",
+    "nws_paired_summary.tsv": "76bbe11b605c4d39758cdbd8a5e8bd3f73bc54b7fb71f6a49a6f7d30e01f78c6",
+    "nws_paired_discordances.tsv": "9a52b512b132efacb1801eb09a006769a7469ed14881fa6875880b9583886ea3",
+    "nws_watch_summary.tsv": "68453565b0dd2527dc98ef8cd96dd295daf76896ebed63a924c1832575a0207a",
+    "nws_reach_threshold_sensitivity.tsv": "2b23de687b9f2535fc3aeab5fc2f7740d2fe5656052b44901e323043a11285e1"
+  }
+}

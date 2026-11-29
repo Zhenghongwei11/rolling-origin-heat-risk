@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Reproduce the regional heat mortality models and outreach comparisons."""
+
+from __future__ import annotations
+
+import argparse
+from io import StringIO
+from pathlib import Path
+
+import pandas as pd
+
+from scripts.figures import ajpm_route_a_figures as figures
+from scripts.pipeline import audit_ajpm_mcod
+from scripts.pipeline import stage_ajpm_outreach as outreach
+from scripts.pipeline import stage_ajpm_route_a_extension as extension
+
+
+ROOT = Path(__file__).resolve().parent
+INPUTS = ROOT / "data"
+REGIONAL = ROOT / "results/ajpm_regional/route_a"
+REFERENCE = REGIONAL / "extension_2025"
+PERIODS = ("2022–2024", "2025_heldout", "2022–2025")
+CAL_COLUMNS = [
+    "region", "mmwr_year", "mmwr_week", "target_week", "forecast_score", "forecast_tmax",
+    "scheduled_share", "first_qualifying_cutoff_notice_utc", "severity", "candidate",
+]
+WEEK_KEYS = ["region", "mmwr_year", "mmwr_week"]
+TABLE_KEYS = {
+    "model_ledger_2022_2025.tsv": [*WEEK_KEYS, "model"],
+    "model_summary_2022_2025.tsv": ["period", "model"],
+    "nbm_forecast_skill_2021_2025.tsv": ["region", "period"],
+    "paired_panel_2022_2025.tsv": WEEK_KEYS,
+    "nws_severity_reach_matrix.tsv": ["period", "nws_rule"],
+    "outreach_decisions_2022_2025.tsv": WEEK_KEYS,
+    "outreach_2022_2025_summary.tsv": ["period", "rule"],
+    "outreach_cap_sensitivity_2022_2025.tsv": ["cap_per_region_season", "period", "rule"],
+    "w92_2018_2025_sensitivity.tsv": ["scenario", "model"],
+    "sentinel_states_concordance.tsv": ["region", "sentinel_state"],
+    "regional_outcome_feasibility.tsv": ["region", "evaluation_year"],
+}
+
+
+def read_tsv(path: Path, **kwargs) -> pd.DataFrame:
+    return pd.read_csv(path, sep="\t", float_precision="round_trip", **kwargs)
+
+
+def regional_feasibility(outcomes: pd.DataFrame) -> pd.DataFrame:
+    saved_years = audit_ajpm_mcod.EVAL_YEARS
+    try:
+        audit_ajpm_mcod.EVAL_YEARS = range(2021, 2026)
+        return audit_ajpm_mcod.audit_definition(outcomes, "any_mention_x30_or_t67")
+    finally:
+        audit_ajpm_mcod.EVAL_YEARS = saved_years
+
+
+def replay_all(panel: pd.DataFrame, initial: pd.DataFrame, calibration: pd.DataFrame) -> pd.DataFrame:
+    decisions = []
+    for (region, year), season in panel.groupby(["region", "mmwr_year"], sort=True):
+        reference = initial if year < 2025 else calibration
+        historical = reference[reference.region.eq(region) & reference.mmwr_year.lt(year)]
+        policy = outreach.calibrate(historical)
+        decisions.append(outreach.replay(season, policy).assign(
+            calibration_years=",".join(str(y) for y in policy["years"]),
+        ))
+    return pd.concat(decisions, ignore_index=True)
+
+
+def verify_table(name: str, frame: pd.DataFrame) -> None:
+    expected = read_tsv(REFERENCE / name)
+    normalized = pd.read_csv(StringIO(frame.to_csv(sep="\t", index=False)), sep="\t")
+    keys = TABLE_KEYS[name]
+    pd.testing.assert_frame_equal(
+        normalized[expected.columns].sort_values(keys).reset_index(drop=True),
+        expected.sort_values(keys).reset_index(drop=True),
+        check_dtype=False, check_exact=False, rtol=1e-8, atol=1e-10,
+        obj=name,
+    )
+
+
+def reproduce() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
+    outcomes = read_tsv(INPUTS / "regional_outcomes.tsv", parse_dates=["target_week"], dtype={"deaths": "Int64"})
+    exposures = read_tsv(INPUTS / "regional_temperatures.tsv", parse_dates=["target_week"])
+    w92 = read_tsv(INPUTS / "regional_w92_status.tsv")
+    states = read_tsv(INPUTS / "sentinel_state_outcomes.tsv")
+    ledger, oos, models, skill, _, w92_summary = extension.evaluate_regional_models(outcomes, exposures, w92)
+    archived_nws = pd.concat(
+        [outreach.read_nws(REGIONAL / name) for name in ("as_issued", "heldout_2025")],
+        ignore_index=True,
+    )
+    forecast = ledger[ledger.model.eq(outreach.FORECAST)].rename(columns={"score": "forecast_score"})
+    panel = forecast[WEEK_KEYS + ["target_week", "deaths", "status", "event_threshold", "high",
+                                  "forecast_score", "forecast_tmax"]].merge(
+        archived_nws, on=outreach.KEYS, how="outer", validate="one_to_one", indicator=True,
+    )
+    if not panel._merge.eq("both").all():
+        raise ValueError("The forecast and alert calendars differ.")
+    panel = outreach.qualify_weeks(panel.drop(columns="_merge"))
+    calibration_path = INPUTS / "calibration_2021.tsv"
+    initial_scores = read_tsv(calibration_path, parse_dates=["target_week"])
+    saved_scores = pd.read_csv(calibration_path, sep="\t", parse_dates=["target_week"])
+    # The original historical replay used the in-memory 2021 scores; the follow-up read the saved table.
+    initial = pd.concat([initial_scores[CAL_COLUMNS], panel[CAL_COLUMNS]], ignore_index=True)
+    calibration = pd.concat([saved_scores[CAL_COLUMNS], panel[CAL_COLUMNS]], ignore_index=True)
+    decisions = replay_all(panel, initial, calibration)
+    by_period = (decisions[decisions.mmwr_year.lt(2025)], decisions[decisions.mmwr_year.eq(2025)], decisions)
+    outreach_summary = pd.DataFrame([
+        row for period, weeks in zip(PERIODS, by_period)
+        for row in extension.outreach_period_metrics(weeks, period)
+    ])
+    return {
+        "model_ledger_2022_2025.tsv": ledger,
+        "model_summary_2022_2025.tsv": models,
+        "nbm_forecast_skill_2021_2025.tsv": skill,
+        "paired_panel_2022_2025.tsv": panel,
+        "nws_severity_reach_matrix.tsv": extension.build_severity_reach_matrix(panel),
+        "outreach_decisions_2022_2025.tsv": decisions,
+        "outreach_2022_2025_summary.tsv": outreach_summary,
+        "outreach_cap_sensitivity_2022_2025.tsv": extension.build_cap_sensitivity(calibration, panel),
+        "w92_2018_2025_sensitivity.tsv": w92_summary,
+        "sentinel_states_concordance.tsv": extension.summarize_sentinel_states(ledger, decisions, states),
+        "regional_outcome_feasibility.tsv": regional_feasibility(outcomes),
+    }, oos
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Also write regenerated tables and PDF figures.")
+    args = parser.parse_args()
+    tables, oos = reproduce()
+    for name, frame in tables.items():
+        verify_table(name, frame)
+    print(f"{len(tables)} model, outreach, and sensitivity tables reproduced.")
+    if args.output:
+        output = args.output.resolve()
+        if output == ROOT or output in REFERENCE.parents or output.is_relative_to(REFERENCE):
+            raise ValueError("Choose a separate output directory.")
+        tables_dir = output / "tables"
+        tables_dir.mkdir(parents=True, exist_ok=True)
+        for name, frame in tables.items():
+            frame.to_csv(tables_dir / name, sep="\t", index=False)
+        oos.to_csv(tables_dir / "calibration_oos_scores.tsv", sep="\t", index=False)
+        figures.AS_ISSUED = figures.EXT = tables_dir
+        figures.configure_style()
+        figures.make_figure1_nbm_and_timeline(output / "figures/Figure1.pdf")
+        figures.make_figure2_severity_reach_and_caps(output / "figures/Figure2.pdf")
+
+
+if __name__ == "__main__":
+    main()

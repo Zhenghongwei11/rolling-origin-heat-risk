@@ -1,0 +1,5 @@
+region	sentinel_state	weeks	state_observed_ge10_weeks	state_zero_weeks	state_suppressed_weeks	state_ge10_and_regional_high	regional_high_when_state_suppressed	paired_observed_weeks	pearson_r	spearman_rho	state_observed_deaths_total	nws_only_selected_state_obs_deaths	nws_plus_mortality_selected_state_obs_deaths
+West	Arizona	88	38	6	44	24	0	42	0.9672515042318748	0.9107969808268095	931	328	330
+South	Texas	88	14	17	57	13	17	17	0.8659971312968044	0.8545818258722638	231	67	41
+West	California	88	4	23	61	4	19	16	0.8580770828968235	0.7547474092693904	57	44	47
+South	Florida	88	0	39	49	0	20	15			0	0	0

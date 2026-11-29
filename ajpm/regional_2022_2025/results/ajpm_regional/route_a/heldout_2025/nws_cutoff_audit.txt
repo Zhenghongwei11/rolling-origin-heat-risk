@@ -1,0 +1,56 @@
+Verified 6 IEM events and 187 event-zone records (44.17–93.47 hours after cutoff).
+Linked 17,852 notice rows to historical polygons. Repaired 0 distinct inputs.
+AL: verified 185,976 blocks and tested 71 geometries.
+AZ: verified 155,444 blocks and tested 52 geometries.
+AR: verified 136,422 blocks and tested 89 geometries.
+CA: verified 519,723 blocks and tested 140 geometries.
+CO: verified 140,345 blocks and tested 28 geometries.
+DE: verified 20,198 blocks and tested 4 geometries.
+DC: verified 6,012 blocks and tested 1 geometries.
+FL: verified 390,066 blocks and tested 124 geometries.
+GA: verified 232,717 blocks and tested 161 geometries.
+ID: verified 81,879 blocks and tested 15 geometries.
+KY: verified 132,662 blocks and tested 120 geometries.
+LA: verified 142,874 blocks and tested 86 geometries.
+MD: verified 83,827 blocks and tested 27 geometries.
+MS: verified 112,241 blocks and tested 85 geometries.
+MT: verified 88,417 blocks and tested 39 geometries.
+NV: verified 57,409 blocks and tested 22 geometries.
+NM: verified 107,215 blocks and tested 30 geometries.
+NC: verified 236,638 blocks and tested 98 geometries.
+OK: verified 180,154 blocks and tested 77 geometries.
+OR: verified 130,807 blocks and tested 50 geometries.
+SC: verified 146,844 blocks and tested 60 geometries.
+TN: verified 179,717 blocks and tested 93 geometries.
+TX: verified 668,757 blocks and tested 211 geometries.
+UT: verified 71,207 blocks and tested 12 geometries.
+VA: verified 163,491 blocks and tested 94 geometries.
+WA: verified 158,093 blocks and tested 56 geometries.
+WV: verified 72,558 blocks and tested 51 geometries.
+WY: verified 53,769 blocks and tested 1 geometries.
+baseline 187 {'nws_only_slots': 2, 'nws_plus_mortality_slots': 4, 'nws_only_starts': 0, 'nws_plus_mortality_starts': 2}
+                      nws_rule  starts_captured
+             All NWS >0% reach                4
+             All NWS >1% reach                4
+             All NWS >5% reach                4
+            All NWS >10% reach                2
+            All NWS >20% reach                0
+     Advisory only (>0% reach)                0
+ Warning (EH.W/XH.W) >0% reach                4
+ Warning (EH.W/XH.W) >5% reach                4
+Warning (EH.W/XH.W) >10% reach                2
+all_known_first_notices_assumed_early 187 {'nws_only_slots': 2, 'nws_plus_mortality_slots': 4, 'nws_only_starts': 0, 'nws_plus_mortality_starts': 2}
+                      nws_rule  starts_captured
+             All NWS >0% reach                4
+             All NWS >1% reach                4
+             All NWS >5% reach                4
+            All NWS >10% reach                3
+            All NWS >20% reach                0
+     Advisory only (>0% reach)                0
+ Warning (EH.W/XH.W) >0% reach                4
+ Warning (EH.W/XH.W) >5% reach                4
+Warning (EH.W/XH.W) >10% reach                3
+region target_week  scheduled_share_baseline  scheduled_share_scenario
+ South  2025-06-22                  0.076563                  0.102921
+ South  2025-07-20                  0.158995                  0.162256
+ South  2025-08-17                  0.155891                  0.176360

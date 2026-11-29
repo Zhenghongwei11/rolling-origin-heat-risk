@@ -1,0 +1,10 @@
+model	weeks	high_weeks	episodes_with_known_onset	alerts	onsets_captured	high_weeks_alerted	other_high_week_alerts	false_alerts	scenario
+season_trend	176	54	14	24	3	13	10	11	baseline_mcod_2022_2025
+season_trend_forecast_tmax	176	54	14	24	7	17	10	7	baseline_mcod_2022_2025
+season_trend_prior_tmax	176	54	14	24	4	14	10	10	baseline_mcod_2022_2025
+season_trend	176	54	14	24	1	12	11	12	w92_excluded_lower_2022_2025
+season_trend_forecast_tmax	176	54	14	24	7	18	11	6	w92_excluded_lower_2022_2025
+season_trend_prior_tmax	176	54	14	24	4	14	10	10	w92_excluded_lower_2022_2025
+season_trend	176	54	14	21	3	10	7	11	w92_excluded_upper_2022_2025
+season_trend_forecast_tmax	176	54	14	24	7	17	10	7	w92_excluded_upper_2022_2025
+season_trend_prior_tmax	176	54	14	24	4	14	10	10	w92_excluded_upper_2022_2025

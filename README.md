@@ -2,7 +2,9 @@
 
 ## Weekly heat mortality alerts and outreach
 
-Release v1.1.0 adds the [weekly study reproducibility package](ajpm/README.md). It includes the national MMWR benchmark and its held-out 2025 evaluation, the regional comparison with archived National Weather Service products, the 2021-calibrated outreach replay, and frozen 2026 decisions without outcomes.
+Release v1.2.0 adds the [regional 2022–2025 analysis](ajpm/regional_2022_2025/README.md) of weekly heat mortality and simulated outreach in the contiguous U.S. South and West. The package includes a 2025 temporal holdout, the two NWS-based outreach rules, sensitivity analyses, and code to regenerate the tables and figures.
+
+Release v1.1.0 added the [weekly study reproducibility package](ajpm/README.md). It includes the national MMWR benchmark and its held-out 2025 evaluation, the regional comparison with archived National Weather Service products, the 2021-calibrated outreach replay, and frozen 2026 decisions without outcomes.
 
 Download the canonical ZIP and checksum from the [v1.1.0 release](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.1.0). The earlier analysis remains available at [v1.0.5](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.0.5).
 

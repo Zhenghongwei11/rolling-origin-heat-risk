@@ -1,0 +1,21 @@
+definition	region	evaluation_year	last_training_year	training_weeks	cutoff_lower	cutoff_upper	classifiable_season	observed_weeks	suppressed_weeks	high_weeks	known_episode_starts
+any_mention_x30_or_t67	Northeast	2021	2019	44	1	9	False	12	10		
+any_mention_x30_or_t67	Northeast	2022	2020	66	1	9	False	11	11		
+any_mention_x30_or_t67	Northeast	2023	2021	88	1	9	False	15	7		
+any_mention_x30_or_t67	Northeast	2024	2022	110	1	9	False	14	8		
+any_mention_x30_or_t67	Northeast	2025	2023	132	1	9	False	14	8		
+any_mention_x30_or_t67	Midwest	2021	2019	44	1	9	False	9	13		
+any_mention_x30_or_t67	Midwest	2022	2020	66	1	9	False	9	13		
+any_mention_x30_or_t67	Midwest	2023	2021	88	1	9	False	8	14		
+any_mention_x30_or_t67	Midwest	2024	2022	110	1	9	False	8	14		
+any_mention_x30_or_t67	Midwest	2025	2023	132	1	9	False	5	17		
+any_mention_x30_or_t67	South	2021	2019	44	10	10	True	7	15	3	3
+any_mention_x30_or_t67	South	2022	2020	66	10	10	True	12	10	10	1
+any_mention_x30_or_t67	South	2023	2021	88	10	10	True	11	11	11	1
+any_mention_x30_or_t67	South	2024	2022	110	17	17	True	12	10	4	3
+any_mention_x30_or_t67	South	2025	2023	132	19	19	True	7	15	5	2
+any_mention_x30_or_t67	West	2021	2019	44	17	17	True	12	10	7	2
+any_mention_x30_or_t67	West	2022	2020	66	20	20	True	16	6	6	3
+any_mention_x30_or_t67	West	2023	2021	88	23	23	True	11	11	6	1
+any_mention_x30_or_t67	West	2024	2022	110	28	28	True	16	6	7	1
+any_mention_x30_or_t67	West	2025	2023	132	33	33	True	14	8	5	2

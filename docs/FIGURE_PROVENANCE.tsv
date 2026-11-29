@@ -5,3 +5,5 @@ Fig3	scripts/pipeline/stage_figures.py	results/benchmarks/comparator_sensitivity
 Fig4	scripts/pipeline/stage_figures.py	results/benchmarks/expected_cost.tsv; results/benchmarks/policy_thresholds.tsv
 FigS1	scripts/pipeline/stage_figures.py	data/raw/noaa_daily_station.csv
 FigS2	scripts/pipeline/stage_figures.py	results/benchmarks/expected_cost.tsv
+AJPM regional Figure 1	ajpm/regional_2022_2025/scripts/figures/ajpm_route_a_figures.py	ajpm/regional_2022_2025/results/ajpm_regional/route_a/extension_2025/outreach_decisions_2022_2025.tsv; see ajpm/regional_2022_2025/FIGURE_PROVENANCE.tsv for all panels.
+AJPM regional Figure 2	ajpm/regional_2022_2025/scripts/figures/ajpm_route_a_figures.py	ajpm/regional_2022_2025/results/ajpm_regional/route_a/extension_2025/outreach_cap_sensitivity_2022_2025.tsv; see ajpm/regional_2022_2025/FIGURE_PROVENANCE.tsv for all panels.

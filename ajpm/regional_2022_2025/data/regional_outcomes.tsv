@@ -1,0 +1,705 @@
+region	mmwr_year	mmwr_week	target_week	deaths	status
+Northeast	2018	18	2018-04-29	0	observed
+Northeast	2018	19	2018-05-06	0	observed
+Northeast	2018	20	2018-05-13	0	observed
+Northeast	2018	21	2018-05-20	0	observed
+Northeast	2018	22	2018-05-27		suppressed
+Northeast	2018	23	2018-06-03	0	observed
+Northeast	2018	24	2018-06-10		suppressed
+Northeast	2018	25	2018-06-17		suppressed
+Northeast	2018	26	2018-06-24		suppressed
+Northeast	2018	27	2018-07-01		suppressed
+Northeast	2018	28	2018-07-08		suppressed
+Northeast	2018	29	2018-07-15	0	observed
+Northeast	2018	30	2018-07-22		suppressed
+Northeast	2018	31	2018-07-29		suppressed
+Northeast	2018	32	2018-08-05		suppressed
+Northeast	2018	33	2018-08-12		suppressed
+Northeast	2018	34	2018-08-19		suppressed
+Northeast	2018	35	2018-08-26		suppressed
+Northeast	2018	36	2018-09-02		suppressed
+Northeast	2018	37	2018-09-09	0	observed
+Northeast	2018	38	2018-09-16	0	observed
+Northeast	2018	39	2018-09-23	0	observed
+Northeast	2019	18	2019-04-28	0	observed
+Northeast	2019	19	2019-05-05		suppressed
+Northeast	2019	20	2019-05-12	0	observed
+Northeast	2019	21	2019-05-19	0	observed
+Northeast	2019	22	2019-05-26	0	observed
+Northeast	2019	23	2019-06-02		suppressed
+Northeast	2019	24	2019-06-09		suppressed
+Northeast	2019	25	2019-06-16		suppressed
+Northeast	2019	26	2019-06-23	0	observed
+Northeast	2019	27	2019-06-30		suppressed
+Northeast	2019	28	2019-07-07	0	observed
+Northeast	2019	29	2019-07-14		suppressed
+Northeast	2019	30	2019-07-21		suppressed
+Northeast	2019	31	2019-07-28		suppressed
+Northeast	2019	32	2019-08-04	0	observed
+Northeast	2019	33	2019-08-11	0	observed
+Northeast	2019	34	2019-08-18		suppressed
+Northeast	2019	35	2019-08-25	0	observed
+Northeast	2019	36	2019-09-01	0	observed
+Northeast	2019	37	2019-09-08		suppressed
+Northeast	2019	38	2019-09-15	0	observed
+Northeast	2019	39	2019-09-22	0	observed
+Northeast	2020	18	2020-04-26	0	observed
+Northeast	2020	19	2020-05-03	0	observed
+Northeast	2020	20	2020-05-10	0	observed
+Northeast	2020	21	2020-05-17	0	observed
+Northeast	2020	22	2020-05-24		suppressed
+Northeast	2020	23	2020-05-31		suppressed
+Northeast	2020	24	2020-06-07		suppressed
+Northeast	2020	25	2020-06-14	0	observed
+Northeast	2020	26	2020-06-21		suppressed
+Northeast	2020	27	2020-06-28		suppressed
+Northeast	2020	28	2020-07-05		suppressed
+Northeast	2020	29	2020-07-12		suppressed
+Northeast	2020	30	2020-07-19		suppressed
+Northeast	2020	31	2020-07-26		suppressed
+Northeast	2020	32	2020-08-02	0	observed
+Northeast	2020	33	2020-08-09		suppressed
+Northeast	2020	34	2020-08-16		suppressed
+Northeast	2020	35	2020-08-23	0	observed
+Northeast	2020	36	2020-08-30	0	observed
+Northeast	2020	37	2020-09-06	0	observed
+Northeast	2020	38	2020-09-13	0	observed
+Northeast	2020	39	2020-09-20		suppressed
+Northeast	2021	18	2021-05-02	0	observed
+Northeast	2021	19	2021-05-09	0	observed
+Northeast	2021	20	2021-05-16	0	observed
+Northeast	2021	21	2021-05-23	0	observed
+Northeast	2021	22	2021-05-30	0	observed
+Northeast	2021	23	2021-06-06		suppressed
+Northeast	2021	24	2021-06-13	0	observed
+Northeast	2021	25	2021-06-20		suppressed
+Northeast	2021	26	2021-06-27		suppressed
+Northeast	2021	27	2021-07-04		suppressed
+Northeast	2021	28	2021-07-11		suppressed
+Northeast	2021	29	2021-07-18	0	observed
+Northeast	2021	30	2021-07-25	0	observed
+Northeast	2021	31	2021-08-01	0	observed
+Northeast	2021	32	2021-08-08		suppressed
+Northeast	2021	33	2021-08-15	0	observed
+Northeast	2021	34	2021-08-22		suppressed
+Northeast	2021	35	2021-08-29	0	observed
+Northeast	2021	36	2021-09-05		suppressed
+Northeast	2021	37	2021-09-12		suppressed
+Northeast	2021	38	2021-09-19	0	observed
+Northeast	2021	39	2021-09-26		suppressed
+Northeast	2022	18	2022-05-01	0	observed
+Northeast	2022	19	2022-05-08		suppressed
+Northeast	2022	20	2022-05-15		suppressed
+Northeast	2022	21	2022-05-22	0	observed
+Northeast	2022	22	2022-05-29	0	observed
+Northeast	2022	23	2022-06-05	0	observed
+Northeast	2022	24	2022-06-12		suppressed
+Northeast	2022	25	2022-06-19		suppressed
+Northeast	2022	26	2022-06-26		suppressed
+Northeast	2022	27	2022-07-03		suppressed
+Northeast	2022	28	2022-07-10		suppressed
+Northeast	2022	29	2022-07-17		suppressed
+Northeast	2022	30	2022-07-24	10	observed
+Northeast	2022	31	2022-07-31		suppressed
+Northeast	2022	32	2022-08-07		suppressed
+Northeast	2022	33	2022-08-14		suppressed
+Northeast	2022	34	2022-08-21	0	observed
+Northeast	2022	35	2022-08-28	0	observed
+Northeast	2022	36	2022-09-04	0	observed
+Northeast	2022	37	2022-09-11	0	observed
+Northeast	2022	38	2022-09-18	0	observed
+Northeast	2022	39	2022-09-25	0	observed
+Northeast	2023	18	2023-04-30	0	observed
+Northeast	2023	19	2023-05-07		suppressed
+Northeast	2023	20	2023-05-14	0	observed
+Northeast	2023	21	2023-05-21	0	observed
+Northeast	2023	22	2023-05-28	0	observed
+Northeast	2023	23	2023-06-04	0	observed
+Northeast	2023	24	2023-06-11	0	observed
+Northeast	2023	25	2023-06-18	0	observed
+Northeast	2023	26	2023-06-25		suppressed
+Northeast	2023	27	2023-07-02		suppressed
+Northeast	2023	28	2023-07-09		suppressed
+Northeast	2023	29	2023-07-16		suppressed
+Northeast	2023	30	2023-07-23		suppressed
+Northeast	2023	31	2023-07-30	0	observed
+Northeast	2023	32	2023-08-06	0	observed
+Northeast	2023	33	2023-08-13	0	observed
+Northeast	2023	34	2023-08-20	0	observed
+Northeast	2023	35	2023-08-27	0	observed
+Northeast	2023	36	2023-09-03		suppressed
+Northeast	2023	37	2023-09-10	0	observed
+Northeast	2023	38	2023-09-17	0	observed
+Northeast	2023	39	2023-09-24	0	observed
+Northeast	2024	18	2024-04-28	0	observed
+Northeast	2024	19	2024-05-05	0	observed
+Northeast	2024	20	2024-05-12	0	observed
+Northeast	2024	21	2024-05-19	0	observed
+Northeast	2024	22	2024-05-26	0	observed
+Northeast	2024	23	2024-06-02		suppressed
+Northeast	2024	24	2024-06-09	0	observed
+Northeast	2024	25	2024-06-16		suppressed
+Northeast	2024	26	2024-06-23		suppressed
+Northeast	2024	27	2024-06-30	0	observed
+Northeast	2024	28	2024-07-07		suppressed
+Northeast	2024	29	2024-07-14		suppressed
+Northeast	2024	30	2024-07-21		suppressed
+Northeast	2024	31	2024-07-28	0	observed
+Northeast	2024	32	2024-08-04		suppressed
+Northeast	2024	33	2024-08-11	0	observed
+Northeast	2024	34	2024-08-18	0	observed
+Northeast	2024	35	2024-08-25		suppressed
+Northeast	2024	36	2024-09-01	0	observed
+Northeast	2024	37	2024-09-08	0	observed
+Northeast	2024	38	2024-09-15	0	observed
+Northeast	2024	39	2024-09-22	0	observed
+Midwest	2018	18	2018-04-29		suppressed
+Midwest	2018	19	2018-05-06	0	observed
+Midwest	2018	20	2018-05-13	0	observed
+Midwest	2018	21	2018-05-20		suppressed
+Midwest	2018	22	2018-05-27		suppressed
+Midwest	2018	23	2018-06-03	0	observed
+Midwest	2018	24	2018-06-10		suppressed
+Midwest	2018	25	2018-06-17		suppressed
+Midwest	2018	26	2018-06-24		suppressed
+Midwest	2018	27	2018-07-01		suppressed
+Midwest	2018	28	2018-07-08		suppressed
+Midwest	2018	29	2018-07-15		suppressed
+Midwest	2018	30	2018-07-22		suppressed
+Midwest	2018	31	2018-07-29		suppressed
+Midwest	2018	32	2018-08-05	0	observed
+Midwest	2018	33	2018-08-12	0	observed
+Midwest	2018	34	2018-08-19	0	observed
+Midwest	2018	35	2018-08-26		suppressed
+Midwest	2018	36	2018-09-02		suppressed
+Midwest	2018	37	2018-09-09	0	observed
+Midwest	2018	38	2018-09-16	0	observed
+Midwest	2018	39	2018-09-23	0	observed
+Midwest	2019	18	2019-04-28	0	observed
+Midwest	2019	19	2019-05-05	0	observed
+Midwest	2019	20	2019-05-12	0	observed
+Midwest	2019	21	2019-05-19	0	observed
+Midwest	2019	22	2019-05-26	0	observed
+Midwest	2019	23	2019-06-02		suppressed
+Midwest	2019	24	2019-06-09	0	observed
+Midwest	2019	25	2019-06-16		suppressed
+Midwest	2019	26	2019-06-23		suppressed
+Midwest	2019	27	2019-06-30		suppressed
+Midwest	2019	28	2019-07-07		suppressed
+Midwest	2019	29	2019-07-14		suppressed
+Midwest	2019	30	2019-07-21		suppressed
+Midwest	2019	31	2019-07-28		suppressed
+Midwest	2019	32	2019-08-04	0	observed
+Midwest	2019	33	2019-08-11		suppressed
+Midwest	2019	34	2019-08-18	0	observed
+Midwest	2019	35	2019-08-25	0	observed
+Midwest	2019	36	2019-09-01	0	observed
+Midwest	2019	37	2019-09-08		suppressed
+Midwest	2019	38	2019-09-15		suppressed
+Midwest	2019	39	2019-09-22	0	observed
+Midwest	2020	18	2020-04-26	0	observed
+Midwest	2020	19	2020-05-03	0	observed
+Midwest	2020	20	2020-05-10	0	observed
+Midwest	2020	21	2020-05-17	0	observed
+Midwest	2020	22	2020-05-24	0	observed
+Midwest	2020	23	2020-05-31		suppressed
+Midwest	2020	24	2020-06-07		suppressed
+Midwest	2020	25	2020-06-14		suppressed
+Midwest	2020	26	2020-06-21		suppressed
+Midwest	2020	27	2020-06-28		suppressed
+Midwest	2020	28	2020-07-05	10	observed
+Midwest	2020	29	2020-07-12		suppressed
+Midwest	2020	30	2020-07-19		suppressed
+Midwest	2020	31	2020-07-26		suppressed
+Midwest	2020	32	2020-08-02		suppressed
+Midwest	2020	33	2020-08-09		suppressed
+Midwest	2020	34	2020-08-16		suppressed
+Midwest	2020	35	2020-08-23		suppressed
+Midwest	2020	36	2020-08-30		suppressed
+Midwest	2020	37	2020-09-06		suppressed
+Midwest	2020	38	2020-09-13	0	observed
+Midwest	2020	39	2020-09-20	0	observed
+Midwest	2021	18	2021-05-02	0	observed
+Midwest	2021	19	2021-05-09	0	observed
+Midwest	2021	20	2021-05-16		suppressed
+Midwest	2021	21	2021-05-23	0	observed
+Midwest	2021	22	2021-05-30		suppressed
+Midwest	2021	23	2021-06-06		suppressed
+Midwest	2021	24	2021-06-13		suppressed
+Midwest	2021	25	2021-06-20		suppressed
+Midwest	2021	26	2021-06-27		suppressed
+Midwest	2021	27	2021-07-04		suppressed
+Midwest	2021	28	2021-07-11	0	observed
+Midwest	2021	29	2021-07-18		suppressed
+Midwest	2021	30	2021-07-25	0	observed
+Midwest	2021	31	2021-08-01		suppressed
+Midwest	2021	32	2021-08-08	0	observed
+Midwest	2021	33	2021-08-15		suppressed
+Midwest	2021	34	2021-08-22		suppressed
+Midwest	2021	35	2021-08-29		suppressed
+Midwest	2021	36	2021-09-05	0	observed
+Midwest	2021	37	2021-09-12		suppressed
+Midwest	2021	38	2021-09-19	0	observed
+Midwest	2021	39	2021-09-26	0	observed
+Midwest	2022	18	2022-05-01	0	observed
+Midwest	2022	19	2022-05-08	13	observed
+Midwest	2022	20	2022-05-15		suppressed
+Midwest	2022	21	2022-05-22		suppressed
+Midwest	2022	22	2022-05-29	0	observed
+Midwest	2022	23	2022-06-05	0	observed
+Midwest	2022	24	2022-06-12	12	observed
+Midwest	2022	25	2022-06-19		suppressed
+Midwest	2022	26	2022-06-26		suppressed
+Midwest	2022	27	2022-07-03		suppressed
+Midwest	2022	28	2022-07-10		suppressed
+Midwest	2022	29	2022-07-17		suppressed
+Midwest	2022	30	2022-07-24		suppressed
+Midwest	2022	31	2022-07-31		suppressed
+Midwest	2022	32	2022-08-07		suppressed
+Midwest	2022	33	2022-08-14		suppressed
+Midwest	2022	34	2022-08-21	0	observed
+Midwest	2022	35	2022-08-28		suppressed
+Midwest	2022	36	2022-09-04	0	observed
+Midwest	2022	37	2022-09-11		suppressed
+Midwest	2022	38	2022-09-18	0	observed
+Midwest	2022	39	2022-09-25	0	observed
+Midwest	2023	18	2023-04-30	0	observed
+Midwest	2023	19	2023-05-07		suppressed
+Midwest	2023	20	2023-05-14	0	observed
+Midwest	2023	21	2023-05-21		suppressed
+Midwest	2023	22	2023-05-28		suppressed
+Midwest	2023	23	2023-06-04	0	observed
+Midwest	2023	24	2023-06-11		suppressed
+Midwest	2023	25	2023-06-18		suppressed
+Midwest	2023	26	2023-06-25		suppressed
+Midwest	2023	27	2023-07-02		suppressed
+Midwest	2023	28	2023-07-09		suppressed
+Midwest	2023	29	2023-07-16	0	observed
+Midwest	2023	30	2023-07-23		suppressed
+Midwest	2023	31	2023-07-30		suppressed
+Midwest	2023	32	2023-08-06		suppressed
+Midwest	2023	33	2023-08-13	0	observed
+Midwest	2023	34	2023-08-20	11	observed
+Midwest	2023	35	2023-08-27		suppressed
+Midwest	2023	36	2023-09-03		suppressed
+Midwest	2023	37	2023-09-10		suppressed
+Midwest	2023	38	2023-09-17	0	observed
+Midwest	2023	39	2023-09-24	0	observed
+Midwest	2024	18	2024-04-28		suppressed
+Midwest	2024	19	2024-05-05	0	observed
+Midwest	2024	20	2024-05-12		suppressed
+Midwest	2024	21	2024-05-19		suppressed
+Midwest	2024	22	2024-05-26		suppressed
+Midwest	2024	23	2024-06-02	0	observed
+Midwest	2024	24	2024-06-09		suppressed
+Midwest	2024	25	2024-06-16	11	observed
+Midwest	2024	26	2024-06-23	11	observed
+Midwest	2024	27	2024-06-30		suppressed
+Midwest	2024	28	2024-07-07		suppressed
+Midwest	2024	29	2024-07-14		suppressed
+Midwest	2024	30	2024-07-21	0	observed
+Midwest	2024	31	2024-07-28		suppressed
+Midwest	2024	32	2024-08-04		suppressed
+Midwest	2024	33	2024-08-11		suppressed
+Midwest	2024	34	2024-08-18		suppressed
+Midwest	2024	35	2024-08-25		suppressed
+Midwest	2024	36	2024-09-01	0	observed
+Midwest	2024	37	2024-09-08	0	observed
+Midwest	2024	38	2024-09-15		suppressed
+Midwest	2024	39	2024-09-22	0	observed
+South	2018	18	2018-04-29		suppressed
+South	2018	19	2018-05-06		suppressed
+South	2018	20	2018-05-13		suppressed
+South	2018	21	2018-05-20		suppressed
+South	2018	22	2018-05-27		suppressed
+South	2018	23	2018-06-03		suppressed
+South	2018	24	2018-06-10		suppressed
+South	2018	25	2018-06-17		suppressed
+South	2018	26	2018-06-24		suppressed
+South	2018	27	2018-07-01	18	observed
+South	2018	28	2018-07-08		suppressed
+South	2018	29	2018-07-15		suppressed
+South	2018	30	2018-07-22	10	observed
+South	2018	31	2018-07-29		suppressed
+South	2018	32	2018-08-05		suppressed
+South	2018	33	2018-08-12		suppressed
+South	2018	34	2018-08-19		suppressed
+South	2018	35	2018-08-26		suppressed
+South	2018	36	2018-09-02		suppressed
+South	2018	37	2018-09-09		suppressed
+South	2018	38	2018-09-16		suppressed
+South	2018	39	2018-09-23		suppressed
+South	2019	18	2019-04-28		suppressed
+South	2019	19	2019-05-05	0	observed
+South	2019	20	2019-05-12		suppressed
+South	2019	21	2019-05-19	0	observed
+South	2019	22	2019-05-26		suppressed
+South	2019	23	2019-06-02		suppressed
+South	2019	24	2019-06-09		suppressed
+South	2019	25	2019-06-16		suppressed
+South	2019	26	2019-06-23		suppressed
+South	2019	27	2019-06-30	10	observed
+South	2019	28	2019-07-07	11	observed
+South	2019	29	2019-07-14	12	observed
+South	2019	30	2019-07-21		suppressed
+South	2019	31	2019-07-28		suppressed
+South	2019	32	2019-08-04		suppressed
+South	2019	33	2019-08-11		suppressed
+South	2019	34	2019-08-18		suppressed
+South	2019	35	2019-08-25		suppressed
+South	2019	36	2019-09-01		suppressed
+South	2019	37	2019-09-08		suppressed
+South	2019	38	2019-09-15		suppressed
+South	2019	39	2019-09-22		suppressed
+South	2020	18	2020-04-26		suppressed
+South	2020	19	2020-05-03		suppressed
+South	2020	20	2020-05-10		suppressed
+South	2020	21	2020-05-17		suppressed
+South	2020	22	2020-05-24	0	observed
+South	2020	23	2020-05-31		suppressed
+South	2020	24	2020-06-07		suppressed
+South	2020	25	2020-06-14		suppressed
+South	2020	26	2020-06-21		suppressed
+South	2020	27	2020-06-28	10	observed
+South	2020	28	2020-07-05		suppressed
+South	2020	29	2020-07-12	17	observed
+South	2020	30	2020-07-19	17	observed
+South	2020	31	2020-07-26	10	observed
+South	2020	32	2020-08-02		suppressed
+South	2020	33	2020-08-09	11	observed
+South	2020	34	2020-08-16		suppressed
+South	2020	35	2020-08-23		suppressed
+South	2020	36	2020-08-30		suppressed
+South	2020	37	2020-09-06		suppressed
+South	2020	38	2020-09-13		suppressed
+South	2020	39	2020-09-20		suppressed
+South	2021	18	2021-05-02	0	observed
+South	2021	19	2021-05-09	0	observed
+South	2021	20	2021-05-16	0	observed
+South	2021	21	2021-05-23		suppressed
+South	2021	22	2021-05-30		suppressed
+South	2021	23	2021-06-06		suppressed
+South	2021	24	2021-06-13		suppressed
+South	2021	25	2021-06-20	10	observed
+South	2021	26	2021-06-27		suppressed
+South	2021	27	2021-07-04		suppressed
+South	2021	28	2021-07-11		suppressed
+South	2021	29	2021-07-18		suppressed
+South	2021	30	2021-07-25	19	observed
+South	2021	31	2021-08-01		suppressed
+South	2021	32	2021-08-08		suppressed
+South	2021	33	2021-08-15		suppressed
+South	2021	34	2021-08-22		suppressed
+South	2021	35	2021-08-29	16	observed
+South	2021	36	2021-09-05		suppressed
+South	2021	37	2021-09-12		suppressed
+South	2021	38	2021-09-19		suppressed
+South	2021	39	2021-09-26	0	observed
+South	2022	18	2022-05-01	0	observed
+South	2022	19	2022-05-08		suppressed
+South	2022	20	2022-05-15		suppressed
+South	2022	21	2022-05-22		suppressed
+South	2022	22	2022-05-29		suppressed
+South	2022	23	2022-06-05		suppressed
+South	2022	24	2022-06-12	36	observed
+South	2022	25	2022-06-19	29	observed
+South	2022	26	2022-06-26	12	observed
+South	2022	27	2022-07-03	23	observed
+South	2022	28	2022-07-10	21	observed
+South	2022	29	2022-07-17	26	observed
+South	2022	30	2022-07-24	19	observed
+South	2022	31	2022-07-31	17	observed
+South	2022	32	2022-08-07	10	observed
+South	2022	33	2022-08-14	10	observed
+South	2022	34	2022-08-21		suppressed
+South	2022	35	2022-08-28		suppressed
+South	2022	36	2022-09-04		suppressed
+South	2022	37	2022-09-11	0	observed
+South	2022	38	2022-09-18		suppressed
+South	2022	39	2022-09-25		suppressed
+South	2023	18	2023-04-30		suppressed
+South	2023	19	2023-05-07		suppressed
+South	2023	20	2023-05-14		suppressed
+South	2023	21	2023-05-21		suppressed
+South	2023	22	2023-05-28		suppressed
+South	2023	23	2023-06-04		suppressed
+South	2023	24	2023-06-11		suppressed
+South	2023	25	2023-06-18	31	observed
+South	2023	26	2023-06-25	28	observed
+South	2023	27	2023-07-02	16	observed
+South	2023	28	2023-07-09	19	observed
+South	2023	29	2023-07-16	34	observed
+South	2023	30	2023-07-23	26	observed
+South	2023	31	2023-07-30	40	observed
+South	2023	32	2023-08-06	42	observed
+South	2023	33	2023-08-13	34	observed
+South	2023	34	2023-08-20	39	observed
+South	2023	35	2023-08-27	16	observed
+South	2023	36	2023-09-03		suppressed
+South	2023	37	2023-09-10		suppressed
+South	2023	38	2023-09-17		suppressed
+South	2023	39	2023-09-24		suppressed
+South	2024	18	2024-04-28		suppressed
+South	2024	19	2024-05-05		suppressed
+South	2024	20	2024-05-12		suppressed
+South	2024	21	2024-05-19		suppressed
+South	2024	22	2024-05-26		suppressed
+South	2024	23	2024-06-02		suppressed
+South	2024	24	2024-06-09	10	observed
+South	2024	25	2024-06-16	15	observed
+South	2024	26	2024-06-23	16	observed
+South	2024	27	2024-06-30	25	observed
+South	2024	28	2024-07-07	37	observed
+South	2024	29	2024-07-14	15	observed
+South	2024	30	2024-07-21		suppressed
+South	2024	31	2024-07-28	19	observed
+South	2024	32	2024-08-04	16	observed
+South	2024	33	2024-08-11	17	observed
+South	2024	34	2024-08-18	16	observed
+South	2024	35	2024-08-25	14	observed
+South	2024	36	2024-09-01	0	observed
+South	2024	37	2024-09-08		suppressed
+South	2024	38	2024-09-15		suppressed
+South	2024	39	2024-09-22		suppressed
+West	2018	18	2018-04-29		suppressed
+West	2018	19	2018-05-06		suppressed
+West	2018	20	2018-05-13		suppressed
+West	2018	21	2018-05-20		suppressed
+West	2018	22	2018-05-27		suppressed
+West	2018	23	2018-06-03		suppressed
+West	2018	24	2018-06-10		suppressed
+West	2018	25	2018-06-17		suppressed
+West	2018	26	2018-06-24		suppressed
+West	2018	27	2018-07-01	16	observed
+West	2018	28	2018-07-08	19	observed
+West	2018	29	2018-07-15	14	observed
+West	2018	30	2018-07-22	30	observed
+West	2018	31	2018-07-29	23	observed
+West	2018	32	2018-08-05	17	observed
+West	2018	33	2018-08-12	11	observed
+West	2018	34	2018-08-19		suppressed
+West	2018	35	2018-08-26		suppressed
+West	2018	36	2018-09-02		suppressed
+West	2018	37	2018-09-09		suppressed
+West	2018	38	2018-09-16		suppressed
+West	2018	39	2018-09-23	0	observed
+West	2019	18	2019-04-28		suppressed
+West	2019	19	2019-05-05		suppressed
+West	2019	20	2019-05-12	0	observed
+West	2019	21	2019-05-19	0	observed
+West	2019	22	2019-05-26	0	observed
+West	2019	23	2019-06-02		suppressed
+West	2019	24	2019-06-09		suppressed
+West	2019	25	2019-06-16		suppressed
+West	2019	26	2019-06-23		suppressed
+West	2019	27	2019-06-30	13	observed
+West	2019	28	2019-07-07		suppressed
+West	2019	29	2019-07-14	12	observed
+West	2019	30	2019-07-21		suppressed
+West	2019	31	2019-07-28	20	observed
+West	2019	32	2019-08-04	16	observed
+West	2019	33	2019-08-11	10	observed
+West	2019	34	2019-08-18		suppressed
+West	2019	35	2019-08-25	13	observed
+West	2019	36	2019-09-01		suppressed
+West	2019	37	2019-09-08		suppressed
+West	2019	38	2019-09-15		suppressed
+West	2019	39	2019-09-22		suppressed
+West	2020	18	2020-04-26	0	observed
+West	2020	19	2020-05-03		suppressed
+West	2020	20	2020-05-10		suppressed
+West	2020	21	2020-05-17	0	observed
+West	2020	22	2020-05-24		suppressed
+West	2020	23	2020-05-31		suppressed
+West	2020	24	2020-06-07		suppressed
+West	2020	25	2020-06-14		suppressed
+West	2020	26	2020-06-21	10	observed
+West	2020	27	2020-06-28		suppressed
+West	2020	28	2020-07-05		suppressed
+West	2020	29	2020-07-12	34	observed
+West	2020	30	2020-07-19	14	observed
+West	2020	31	2020-07-26	22	observed
+West	2020	32	2020-08-02	16	observed
+West	2020	33	2020-08-09	14	observed
+West	2020	34	2020-08-16	36	observed
+West	2020	35	2020-08-23	21	observed
+West	2020	36	2020-08-30	13	observed
+West	2020	37	2020-09-06		suppressed
+West	2020	38	2020-09-13		suppressed
+West	2020	39	2020-09-20	0	observed
+West	2021	18	2021-05-02		suppressed
+West	2021	19	2021-05-09		suppressed
+West	2021	20	2021-05-16		suppressed
+West	2021	21	2021-05-23	0	observed
+West	2021	22	2021-05-30		suppressed
+West	2021	23	2021-06-06		suppressed
+West	2021	24	2021-06-13	41	observed
+West	2021	25	2021-06-20	39	observed
+West	2021	26	2021-06-27	167	observed
+West	2021	27	2021-07-04	59	observed
+West	2021	28	2021-07-11	44	observed
+West	2021	29	2021-07-18	23	observed
+West	2021	30	2021-07-25	11	observed
+West	2021	31	2021-08-01	17	observed
+West	2021	32	2021-08-08		suppressed
+West	2021	33	2021-08-15		suppressed
+West	2021	34	2021-08-22	11	observed
+West	2021	35	2021-08-29		suppressed
+West	2021	36	2021-09-05	16	observed
+West	2021	37	2021-09-12		suppressed
+West	2021	38	2021-09-19		suppressed
+West	2021	39	2021-09-26	0	observed
+West	2022	18	2022-05-01		suppressed
+West	2022	19	2022-05-08	0	observed
+West	2022	20	2022-05-15		suppressed
+West	2022	21	2022-05-22		suppressed
+West	2022	22	2022-05-29		suppressed
+West	2022	23	2022-06-05	17	observed
+West	2022	24	2022-06-12	26	observed
+West	2022	25	2022-06-19	16	observed
+West	2022	26	2022-06-26	19	observed
+West	2022	27	2022-07-03	14	observed
+West	2022	28	2022-07-10	40	observed
+West	2022	29	2022-07-17	52	observed
+West	2022	30	2022-07-24	25	observed
+West	2022	31	2022-07-31	14	observed
+West	2022	32	2022-08-07	13	observed
+West	2022	33	2022-08-14	14	observed
+West	2022	34	2022-08-21	10	observed
+West	2022	35	2022-08-28	21	observed
+West	2022	36	2022-09-04	28	observed
+West	2022	37	2022-09-11	10	observed
+West	2022	38	2022-09-18		suppressed
+West	2022	39	2022-09-25		suppressed
+West	2023	18	2023-04-30		suppressed
+West	2023	19	2023-05-07	0	observed
+West	2023	20	2023-05-14		suppressed
+West	2023	21	2023-05-21		suppressed
+West	2023	22	2023-05-28	0	observed
+West	2023	23	2023-06-04		suppressed
+West	2023	24	2023-06-11		suppressed
+West	2023	25	2023-06-18		suppressed
+West	2023	26	2023-06-25	15	observed
+West	2023	27	2023-07-02	25	observed
+West	2023	28	2023-07-09	49	observed
+West	2023	29	2023-07-16	138	observed
+West	2023	30	2023-07-23	78	observed
+West	2023	31	2023-07-30	49	observed
+West	2023	32	2023-08-06	33	observed
+West	2023	33	2023-08-13	22	observed
+West	2023	34	2023-08-20		suppressed
+West	2023	35	2023-08-27	22	observed
+West	2023	36	2023-09-03		suppressed
+West	2023	37	2023-09-10		suppressed
+West	2023	38	2023-09-17		suppressed
+West	2023	39	2023-09-24		suppressed
+West	2024	18	2024-04-28		suppressed
+West	2024	19	2024-05-05		suppressed
+West	2024	20	2024-05-12		suppressed
+West	2024	21	2024-05-19		suppressed
+West	2024	22	2024-05-26		suppressed
+West	2024	23	2024-06-02	26	observed
+West	2024	24	2024-06-09	20	observed
+West	2024	25	2024-06-16	22	observed
+West	2024	26	2024-06-23	43	observed
+West	2024	27	2024-06-30	61	observed
+West	2024	28	2024-07-07	104	observed
+West	2024	29	2024-07-14	91	observed
+West	2024	30	2024-07-21	66	observed
+West	2024	31	2024-07-28	32	observed
+West	2024	32	2024-08-04	47	observed
+West	2024	33	2024-08-11	18	observed
+West	2024	34	2024-08-18	18	observed
+West	2024	35	2024-08-25	22	observed
+West	2024	36	2024-09-01	25	observed
+West	2024	37	2024-09-08	16	observed
+West	2024	38	2024-09-15		suppressed
+West	2024	39	2024-09-22	10	observed
+Northeast	2025	18	2025-04-27	0	observed
+Northeast	2025	19	2025-05-04	0	observed
+Northeast	2025	20	2025-05-11	0	observed
+Northeast	2025	21	2025-05-18	0	observed
+Northeast	2025	22	2025-05-25	0	observed
+Northeast	2025	23	2025-06-01		suppressed
+Northeast	2025	24	2025-06-08	0	observed
+Northeast	2025	25	2025-06-15		suppressed
+Northeast	2025	26	2025-06-22	33	observed
+Northeast	2025	27	2025-06-29		suppressed
+Northeast	2025	28	2025-07-06		suppressed
+Northeast	2025	29	2025-07-13		suppressed
+Northeast	2025	30	2025-07-20	0	observed
+Northeast	2025	31	2025-07-27	10	observed
+Northeast	2025	32	2025-08-03	0	observed
+Northeast	2025	33	2025-08-10		suppressed
+Northeast	2025	34	2025-08-17	0	observed
+Northeast	2025	35	2025-08-24	0	observed
+Northeast	2025	36	2025-08-31		suppressed
+Northeast	2025	37	2025-09-07	0	observed
+Northeast	2025	38	2025-09-14		suppressed
+Northeast	2025	39	2025-09-21	0	observed
+Midwest	2025	18	2025-04-27		suppressed
+Midwest	2025	19	2025-05-04		suppressed
+Midwest	2025	20	2025-05-11		suppressed
+Midwest	2025	21	2025-05-18		suppressed
+Midwest	2025	22	2025-05-25	0	observed
+Midwest	2025	23	2025-06-01		suppressed
+Midwest	2025	24	2025-06-08		suppressed
+Midwest	2025	25	2025-06-15		suppressed
+Midwest	2025	26	2025-06-22	26	observed
+Midwest	2025	27	2025-06-29		suppressed
+Midwest	2025	28	2025-07-06		suppressed
+Midwest	2025	29	2025-07-13		suppressed
+Midwest	2025	30	2025-07-20		suppressed
+Midwest	2025	31	2025-07-27		suppressed
+Midwest	2025	32	2025-08-03		suppressed
+Midwest	2025	33	2025-08-10		suppressed
+Midwest	2025	34	2025-08-17		suppressed
+Midwest	2025	35	2025-08-24	0	observed
+Midwest	2025	36	2025-08-31	0	observed
+Midwest	2025	37	2025-09-07		suppressed
+Midwest	2025	38	2025-09-14		suppressed
+Midwest	2025	39	2025-09-21	0	observed
+South	2025	18	2025-04-27		suppressed
+South	2025	19	2025-05-04		suppressed
+South	2025	20	2025-05-11		suppressed
+South	2025	21	2025-05-18		suppressed
+South	2025	22	2025-05-25		suppressed
+South	2025	23	2025-06-01		suppressed
+South	2025	24	2025-06-08		suppressed
+South	2025	25	2025-06-15		suppressed
+South	2025	26	2025-06-22	46	observed
+South	2025	27	2025-06-29	25	observed
+South	2025	28	2025-07-06	21	observed
+South	2025	29	2025-07-13	14	observed
+South	2025	30	2025-07-20	23	observed
+South	2025	31	2025-07-27	30	observed
+South	2025	32	2025-08-03		suppressed
+South	2025	33	2025-08-10	12	observed
+South	2025	34	2025-08-17		suppressed
+South	2025	35	2025-08-24		suppressed
+South	2025	36	2025-08-31		suppressed
+South	2025	37	2025-09-07		suppressed
+South	2025	38	2025-09-14		suppressed
+South	2025	39	2025-09-21		suppressed
+West	2025	18	2025-04-27		suppressed
+West	2025	19	2025-05-04		suppressed
+West	2025	20	2025-05-11	0	observed
+West	2025	21	2025-05-18		suppressed
+West	2025	22	2025-05-25		suppressed
+West	2025	23	2025-06-01		suppressed
+West	2025	24	2025-06-08	19	observed
+West	2025	25	2025-06-15	28	observed
+West	2025	26	2025-06-22	12	observed
+West	2025	27	2025-06-29	38	observed
+West	2025	28	2025-07-06	33	observed
+West	2025	29	2025-07-13	40	observed
+West	2025	30	2025-07-20	15	observed
+West	2025	31	2025-07-27	24	observed
+West	2025	32	2025-08-03	43	observed
+West	2025	33	2025-08-10	43	observed
+West	2025	34	2025-08-17	30	observed
+West	2025	35	2025-08-24	23	observed
+West	2025	36	2025-08-31	16	observed
+West	2025	37	2025-09-07		suppressed
+West	2025	38	2025-09-14		suppressed
+West	2025	39	2025-09-21		suppressed

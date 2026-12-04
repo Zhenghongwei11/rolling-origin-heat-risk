@@ -1,4 +1,0 @@
-outcome	age_group	horizon_weeks	metric	delta_vs_baseline	ci_lower	ci_upper	n_pred_weeks	bootstrap	block_length	split_scheme
-X30_rate_per_100000	65plus	1	mae_improvement	-0.0003332130530319212	-0.0010996296068130585	0.0001919832884343863	421	moving_block	13	rolling_origin_mmwr_year_le_2020
-X30_rate_per_100000	65plus	2	mae_improvement	-0.00040022941300767574	-0.0011117604172400488	7.974743575463064e-05	399	moving_block	13	rolling_origin_mmwr_year_le_2020
-X30_rate_per_100000	65plus	3	mae_improvement	-0.00012881676691457335	-0.0007868196828120118	0.0004672359796715337	377	moving_block	13	rolling_origin_mmwr_year_le_2020

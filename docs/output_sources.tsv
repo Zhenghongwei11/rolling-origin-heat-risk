@@ -1,0 +1,15 @@
+item	panel_or_analysis	script	source
+Figure 1	A. Forecast vs observed temperatures	scripts/figures/outreach_figures.py	data/regional_temperatures.tsv; results/tables/nbm_forecast_skill_2021_2025.tsv
+Figure 1	B. Weekly mortality and outreach selections	scripts/figures/outreach_figures.py	results/tables/outreach_decisions_2022_2025.tsv
+Figure 2	A. NWS severity and population reach	scripts/figures/outreach_figures.py	results/tables/paired_panel_2022_2025.tsv
+Figure 2	B. Capture and PPV by cap	scripts/figures/outreach_figures.py	results/tables/outreach_cap_sensitivity_2022_2025.tsv
+Table 1	Standalone models; NWS severity and reach	scripts/pipeline/regional_analysis.py	results/tables/model_summary_2022_2025.tsv; results/tables/nws_severity_reach_matrix.tsv
+Table 2	Outreach rules and two-week cap	scripts/pipeline/outreach.py	results/tables/outreach_decisions_2022_2025.tsv; results/tables/outreach_2022_2025_summary.tsv; results/tables/outreach_cap_sensitivity_2022_2025.tsv
+Table S1	Regional ascertainability	scripts/pipeline/mortality_feasibility.py	results/tables/regional_outcome_feasibility.tsv
+Table S1	Sentinel-state concordance	scripts/pipeline/regional_analysis.py	results/tables/sentinel_states_concordance.tsv
+Table S2	All 14 onset weeks	scripts/pipeline/outreach.py	results/tables/outreach_decisions_2022_2025.tsv
+Table S3	Severity, reach and cap sensitivity	scripts/pipeline/regional_analysis.py	results/tables/nws_severity_reach_matrix.tsv; results/tables/outreach_cap_sensitivity_2022_2025.tsv
+Table S4	Regional summaries and geography vintages	scripts/pipeline/regional_analysis.py	results/tables/model_ledger_2022_2025.tsv; results/tables/paired_panel_2022_2025.tsv; results/tables/outreach_decisions_2022_2025.tsv
+Table S4	Heat watches	scripts/pipeline/outreach.py	results/tables/nws_watch_summary.tsv; data/nws/heldout_2025/nws_weekly_population.tsv; results/tables/paired_panel_2022_2025.tsv
+Table S4	W92 exclusion	scripts/pipeline/regional_analysis.py	results/tables/w92_2018_2025_sensitivity.tsv
+Table S4	2025 first notices and counterfactual cutoff	https://mesonet.agron.iastate.edu/vtec/	docs/provenance/con_first_vtec_verification.tsv; docs/provenance/nws_cutoff_audit.txt

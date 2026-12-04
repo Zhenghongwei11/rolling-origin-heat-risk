@@ -1,2 +1,0 @@
-dataset_id	split_or_cohort	event_definition	auc	n
-NOAA_climate_proxy	rolling_origin	fixed_initial_window_top_decile	0.8052504611891586	492

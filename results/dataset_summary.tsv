@@ -1,3 +1,0 @@
-dataset_id	sample_size	ancestry_or_population	platform	key_qc_metrics
-NOAA_GHCN_Daily	56982	US multi-city weighted proxy	daily-summaries	TMAX/TMIN non-null filtered
-ANALYSIS_WEEKLY	1035	US weekly	MMWR-week aggregation	weighted weekly features + CDC weekly outcome

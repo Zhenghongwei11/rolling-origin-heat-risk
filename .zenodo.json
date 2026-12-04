@@ -1,7 +1,7 @@
 {
-  "title": "Rolling-Origin Heat Risk: weekly mortality alerts and outreach reproducibility package",
+  "title": "Weekly heat mortality and outreach in the U.S. South and West",
   "upload_type": "software",
-  "description": "Reproducibility software for weekly heat mortality and simulated outreach among older adults in the United States. Version 1.2.0 adds a 2022\u20132025 South and West regional evaluation of National Weather Service alert severity and population reach with and without a forecast-based mortality score. It includes a 2025 temporal holdout, archived aggregate analytical inputs, exact replay rules, sensitivity tables, and figure code. The previous national benchmark and frozen outcome-free 2026 forecasts are retained.",
+  "description": "Code, aggregate analytical inputs, and results for a retrospective study of weekly heat mortality forecasts and outreach among adults aged 65 or older in the U.S. South and West in 2022\u20132025.",
   "creators": [
     {
       "name": "Zheng, Hongwei",
@@ -15,6 +15,5 @@
     "rolling-origin evaluation",
     "environmental epidemiology",
     "public health"
-  ],
-  "version": "v1.2.0"
+  ]
 }

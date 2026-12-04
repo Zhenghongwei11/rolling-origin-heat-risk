@@ -1,5 +1,0 @@
-# Public package contents
-
-This archive contains the aggregate analytical inputs, selected weather observations, analysis and data-source code, unit tests, recorded provenance, verification log, and derived comparison tables for the weekly heat mortality and outreach study. The associated GitHub release and journal supplement use the same ZIP and SHA-256 digest.
-
-The selection is explicit. It excludes credentials, local paths, manuscript and correspondence files, document-conversion tools, working notes, internal project administration files, raw CDC WONDER exports, and 2026 mortality outcomes. Suppressed CDC cells remain suppressed in the analytical tables. The regional panel and national outcome tables contain only the analysis units and their suppression and coverage states. The population coverage ledgers summarize public region-level counts and warning information. The public data and scripts are intended to verify the forecasts and simulated outreach rules. The package contains no implementation or evaluation of a deployed intervention.

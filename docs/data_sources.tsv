@@ -1,0 +1,11 @@
+source	official_url	scope_and_filters	public_package_path
+CDC WONDER Multiple Cause of Death	https://wonder.cdc.gov/mcd-icd10-provisional.html	Age 65+; deaths by occurrence; contiguous United States and DC; Census region; MMWR weeks 18–39; any mention X30 or T67.0–T67.9; 2018–2024 final, 2025 provisional	data/regional_outcomes.tsv
+CDC WONDER W92 co-mentions	https://wonder.cdc.gov/mcd-icd10-provisional.html	Regional outcome query with W92 also present; exact zero and locally suppressed status retained	data/regional_w92_status.tsv
+CDC WONDER sentinel states	https://wonder.cdc.gov/mcd-icd10-provisional.html	Arizona, California, Florida and Texas; age 65+; MMWR weeks 18–39; any mention X30 or T67.0–T67.9; 2022–2025	data/sentinel_state_outcomes.tsv
+NOAA nClimGrid-Daily	https://www.ncei.noaa.gov/products/land-based-station/nclimgrid-daily	Population-weighted regional Tmax; target seven days and prior Sunday–Wednesday; 2018–2025	data/regional_temperatures.tsv
+NOAA National Blend of Models	https://registry.opendata.aws/noaa-nbm/	Saturday 12 UTC cycle; 12-hour Tmax at leads 36–180 h; state means weighted by 2019 older-adult population; 2021–2025	data/regional_temperatures.tsv
+Iowa Environmental Mesonet VTEC and AFOS archives	https://mesonet.agron.iastate.edu/vtec/	Archived heat advisories, warnings, and watches; Saturday 21 UTC cutoff; as-issued ledgers and source-identification audit	data/nws/{as_issued,heldout_2025}/nws_weekly_notice_ledger.tsv.gz
+National Weather Service public forecast zones	https://www.weather.gov/gis/publiczones	Geography effective at cutoff; 2022 uses archived event-matched zone polygons; 2023–2025 use public-zone vintages	data/nws/{as_issued,heldout_2025}/nws_weekly_population.tsv
+2020 Census Demographic and Housing Characteristics File	https://www.census.gov/data/tables/2023/dec/2020-census-dhc.html	Block counts for population aged 65+; census geography and archived alert footprints	data/nws/{as_issued,heldout_2025}/nws_weekly_population.tsv
+CDC WONDER bridged-race population estimates	https://wonder.cdc.gov/bridged-race-v2019.html	2019 state population aged 65+ for regional exposure weights	data/regional_temperatures.tsv
+2021 initial policy calibration	https://mesonet.agron.iastate.edu/vtec/	2021 qualifying NWS weeks and archived NBM mortality scores used to initialize the policy	data/calibration_2021.tsv

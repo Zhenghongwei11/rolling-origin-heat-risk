@@ -1,4 +1,0 @@
-model	weeks	high_weeks	episodes_with_known_onset	alerts	onsets_captured	high_weeks_alerted	other_high_week_alerts	false_alerts	onsets_missed
-season_trend	132	44	10	18	1	10	9	8	9
-season_trend_forecast_tmax	132	44	10	15	3	13	10	2	7
-season_trend_prior_tmax	132	44	10	17	1	15	14	2	9

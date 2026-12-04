@@ -1,4 +1,0 @@
-dataset_id	url	access	notes
-NOAA_GHCN_Daily	https://www.ncei.noaa.gov/access/services/data/v1	Public HTTPS API	Daily station summaries (TMAX/TMIN) for six stations; this repo includes the snapshot CSV used in analyses.
-CDC_WONDER_X30	https://wonder.cdc.gov/	CDC WONDER public export	ICD-10 X30 (Exposure to excessive natural heat), age 65 years and older; this repo includes the weekly aggregated snapshot CSV used in analyses.
-AJPM_Regional_2022_2025	https://wonder.cdc.gov/mcd.html	Public sources and normalized analytical inputs	ajpm/regional_2022_2025/DATA_MANIFEST.tsv gives provider URLs, filters, and file paths.

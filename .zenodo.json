@@ -1,7 +1,7 @@
 {
   "title": "Weekly heat mortality and outreach in the U.S. South and West",
   "upload_type": "software",
-  "description": "Code, aggregate analytical inputs, and results for a retrospective study of weekly heat mortality forecasts and outreach among adults aged 65 or older in the U.S. South and West in 2022\u20132025.",
+  "description": "Code, aggregate inputs, and results for a retrospective study of weekly heat outreach to adults aged 65 or older in the U.S. South and West during 2022–2025. The analysis compares rules based on heat alerts alone and in combination with a forecast temperature anomaly or a mortality score.",
   "creators": [
     {
       "name": "Zheng, Hongwei",

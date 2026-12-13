@@ -11,7 +11,7 @@ import pandas as pd
 
 from scripts.figures import outreach_figures as figures
 from scripts.pipeline import mortality_feasibility
-from scripts.pipeline import outreach as outreach
+from scripts.pipeline import outreach, outreach_comparison
 from scripts.pipeline import regional_analysis as extension
 
 
@@ -26,6 +26,10 @@ CAL_COLUMNS = [
 ]
 WEEK_KEYS = ["region", "mmwr_year", "mmwr_week"]
 TABLE_KEYS = {
+    "outreach_rule_decisions.tsv": [*WEEK_KEYS, "cap", "rule"],
+    "outreach_rule_summary.tsv": ["cap", "region", "period", "rule"],
+    "outreach_rule_pairs.tsv": ["cap", "region", "period", "baseline", "comparison"],
+    "outreach_missed_starts.tsv": [*WEEK_KEYS, "cap", "rule"],
     "model_ledger_2022_2025.tsv": [*WEEK_KEYS, "model"],
     "model_summary_2022_2025.tsv": ["period", "model"],
     "nbm_forecast_skill_2021_2025.tsv": ["region", "period"],
@@ -107,7 +111,11 @@ def reproduce() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
         row for period, weeks in zip(PERIODS, by_period)
         for row in extension.outreach_period_metrics(weeks, period)
     ])
+    cap_sensitivity = extension.build_cap_sensitivity(calibration, panel)
+    # Preserve exact ties between the calibration shares and the recomputed population ratios.
+    comparison = outreach_comparison.compare(initial_scores, panel, exposures, decisions, cap_sensitivity)
     return {
+        **comparison,
         "model_ledger_2022_2025.tsv": ledger,
         "model_summary_2022_2025.tsv": models,
         "nbm_forecast_skill_2021_2025.tsv": skill,
@@ -115,7 +123,7 @@ def reproduce() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
         "nws_severity_reach_matrix.tsv": extension.build_severity_reach_matrix(panel),
         "outreach_decisions_2022_2025.tsv": decisions,
         "outreach_2022_2025_summary.tsv": outreach_summary,
-        "outreach_cap_sensitivity_2022_2025.tsv": extension.build_cap_sensitivity(calibration, panel),
+        "outreach_cap_sensitivity_2022_2025.tsv": cap_sensitivity,
         "w92_2018_2025_sensitivity.tsv": w92_summary,
         "sentinel_states_concordance.tsv": extension.summarize_sentinel_states(ledger, decisions, states),
         "regional_outcome_feasibility.tsv": regional_feasibility(outcomes),

@@ -373,6 +373,8 @@ def summarize_sentinel_states(
             states[states.state.eq(state)], on=["mmwr_year", "mmwr_week"], how="left", validate="one_to_one"
         )
         both_obs = merged[merged.deaths.notna() & merged.state_deaths.notna()]
+        can_correlate = (len(both_obs) >= 3 and both_obs.deaths.nunique() > 1
+                         and both_obs.state_deaths.nunique() > 1)
         n_ge10 = int(merged.state_deaths.ge(10).sum())
         n_ge10_high = int((merged.state_deaths.ge(10) & merged.high).sum())
         dec_sub = decisions[decisions.region.eq(reg)].merge(
@@ -388,8 +390,8 @@ def summarize_sentinel_states(
             "state_ge10_and_regional_high": n_ge10_high,
             "regional_high_when_state_suppressed": int((merged.high & merged.state_deaths.isna()).sum()),
             "paired_observed_weeks": len(both_obs),
-            "pearson_r": float(both_obs.deaths.corr(both_obs.state_deaths)) if len(both_obs) >= 3 else np.nan,
-            "spearman_rho": float(both_obs.deaths.corr(both_obs.state_deaths, method="spearman")) if len(both_obs) >= 3 else np.nan,
+            "pearson_r": float(both_obs.deaths.corr(both_obs.state_deaths)) if can_correlate else np.nan,
+            "spearman_rho": float(both_obs.deaths.corr(both_obs.state_deaths, method="spearman")) if can_correlate else np.nan,
             "state_observed_deaths_total": int(merged.state_deaths.dropna().sum()),
             "nws_only_selected_state_obs_deaths": nws_obs_deaths,
             "nws_plus_mortality_selected_state_obs_deaths": aug_obs_deaths,

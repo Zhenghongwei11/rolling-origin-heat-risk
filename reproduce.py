@@ -11,7 +11,7 @@ import pandas as pd
 
 from scripts.figures import outreach_figures as figures
 from scripts.pipeline import mortality_feasibility
-from scripts.pipeline import outreach, outreach_comparison
+from scripts.pipeline import outreach, outreach_comparison, outreach_sensitivity
 from scripts.pipeline import regional_analysis as extension
 
 
@@ -25,7 +25,11 @@ CAL_COLUMNS = [
     "scheduled_share", "first_qualifying_cutoff_notice_utc", "severity", "candidate",
 ]
 WEEK_KEYS = ["region", "mmwr_year", "mmwr_week"]
+SCENARIO = ["cap", "target", "inclusive", "region"]
 TABLE_KEYS = {
+    "threshold_decisions.tsv": [*SCENARIO, "year", "week", "rule"],
+    "threshold_summary.tsv": [*SCENARIO, "rule"],
+    "threshold_pairs.tsv": [*SCENARIO, "first", "second"],
     "outreach_rule_decisions.tsv": [*WEEK_KEYS, "cap", "rule"],
     "outreach_rule_summary.tsv": ["cap", "region", "period", "rule"],
     "outreach_rule_pairs.tsv": ["cap", "region", "period", "baseline", "comparison"],
@@ -57,11 +61,10 @@ def regional_feasibility(outcomes: pd.DataFrame) -> pd.DataFrame:
         mortality_feasibility.EVAL_YEARS = saved_years
 
 
-def replay_all(panel: pd.DataFrame, initial: pd.DataFrame, calibration: pd.DataFrame) -> pd.DataFrame:
+def replay_all(panel: pd.DataFrame, calibration: pd.DataFrame) -> pd.DataFrame:
     decisions = []
     for (region, year), season in panel.groupby(["region", "mmwr_year"], sort=True):
-        reference = initial if year < 2025 else calibration
-        historical = reference[reference.region.eq(region) & reference.mmwr_year.lt(year)]
+        historical = calibration[calibration.region.eq(region) & calibration.mmwr_year.lt(year)]
         policy = outreach.calibrate(historical)
         decisions.append(outreach.replay(season, policy).assign(
             calibration_years=",".join(str(y) for y in policy["years"]),
@@ -101,11 +104,9 @@ def reproduce() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
     panel = outreach.qualify_weeks(panel.drop(columns="_merge"))
     calibration_path = INPUTS / "calibration_2021.tsv"
     initial_scores = read_tsv(calibration_path, parse_dates=["target_week"])
-    saved_scores = pd.read_csv(calibration_path, sep="\t", parse_dates=["target_week"])
-    # The original historical replay used the in-memory 2021 scores; the follow-up read the saved table.
-    initial = pd.concat([initial_scores[CAL_COLUMNS], panel[CAL_COLUMNS]], ignore_index=True)
-    calibration = pd.concat([saved_scores[CAL_COLUMNS], panel[CAL_COLUMNS]], ignore_index=True)
-    decisions = replay_all(panel, initial, calibration)
+    # Read all years at the same precision so matching coverage ratios remain tied.
+    calibration = pd.concat([initial_scores[CAL_COLUMNS], panel[CAL_COLUMNS]], ignore_index=True)
+    decisions = replay_all(panel, calibration)
     by_period = (decisions[decisions.mmwr_year.lt(2025)], decisions[decisions.mmwr_year.eq(2025)], decisions)
     outreach_summary = pd.DataFrame([
         row for period, weeks in zip(PERIODS, by_period)
@@ -114,7 +115,10 @@ def reproduce() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
     cap_sensitivity = extension.build_cap_sensitivity(calibration, panel)
     # Preserve exact ties between the calibration shares and the recomputed population ratios.
     comparison = outreach_comparison.compare(initial_scores, panel, exposures, decisions, cap_sensitivity)
+    sensitivity = outreach_sensitivity.sensitivity(
+        initial_scores, panel, exposures, comparison["outreach_rule_decisions.tsv"])
     return {
+        **sensitivity,
         **comparison,
         "model_ledger_2022_2025.tsv": ledger,
         "model_summary_2022_2025.tsv": models,
@@ -132,7 +136,7 @@ def reproduce() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, help="Also write regenerated tables and PDF figures.")
+    parser.add_argument("--output", type=Path, help="Also write regenerated tables and figures.")
     args = parser.parse_args()
     tables, oos = reproduce()
     for name, frame in tables.items():
@@ -149,8 +153,8 @@ def main() -> None:
             frame.to_csv(tables_dir / name, sep="\t", index=False)
         oos.to_csv(tables_dir / "calibration_oos_scores.tsv", sep="\t", index=False)
         figures.configure_style()
-        figures.make_figure1_nbm_and_timeline(tables_dir, output / "figures/Figure1.pdf")
-        figures.make_figure2_severity_reach_and_caps(tables_dir, output / "figures/Figure2.pdf")
+        figures.make_figure1(tables_dir, output / "figures")
+        figures.make_figure2(tables_dir, output / "figures")
 
 
 if __name__ == "__main__":

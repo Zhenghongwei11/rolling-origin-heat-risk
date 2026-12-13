@@ -412,7 +412,7 @@ def main() -> int:
 
     severity_reach = build_severity_reach_matrix(panel_22_25)
 
-    cal_21 = pd.read_csv(outreach_calibration.OUTPUT / "calibration_2021.tsv", sep="\t", parse_dates=["target_week"])
+    cal_21 = pd.read_csv(outreach_calibration.OUTPUT / "calibration_2021.tsv", sep="\t", parse_dates=["target_week"], float_precision="round_trip")
     cal_cols = [
         "region", "mmwr_year", "mmwr_week", "target_week", "forecast_score", "forecast_tmax",
         "scheduled_share", "first_qualifying_cutoff_notice_utc", "severity", "candidate",

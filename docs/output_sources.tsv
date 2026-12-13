@@ -1,9 +1,9 @@
 item	panel_or_analysis	script	source
 Table 1	Standalone models; NWS severity and reach	scripts/pipeline/regional_analysis.py	results/tables/model_summary_2022_2025.tsv; results/tables/nws_severity_reach_matrix.tsv
-Table 2	Three outreach rules under two seasonal caps	scripts/pipeline/outreach_comparison.py	results/tables/outreach_rule_summary.tsv; results/tables/outreach_rule_pairs.tsv
+Table 2	Three outreach rules under two seasonal caps	scripts/pipeline/outreach_comparison.py	results/tables/outreach_rule_summary.tsv; results/tables/outreach_rule_pairs.tsv; results/tables/threshold_pairs.tsv
 eTable 1	Regional ascertainability	scripts/pipeline/mortality_feasibility.py	results/tables/regional_outcome_feasibility.tsv
 eTable 1	Sentinel-state concordance	scripts/pipeline/regional_analysis.py	results/tables/sentinel_states_concordance.tsv
-eTable 2	All 14 onset weeks	scripts/pipeline/outreach.py	results/tables/outreach_decisions_2022_2025.tsv
+eTable 2	All 14 onset weeks	scripts/pipeline/outreach_comparison.py	results/tables/outreach_rule_decisions.tsv
 eTable 4	Severity, reach and cap sensitivity	scripts/pipeline/regional_analysis.py	results/tables/nws_severity_reach_matrix.tsv; results/tables/outreach_cap_sensitivity_2022_2025.tsv
 eTable 3	Regional summaries and geography vintages	scripts/pipeline/regional_analysis.py	results/tables/model_ledger_2022_2025.tsv; results/tables/paired_panel_2022_2025.tsv; results/tables/outreach_decisions_2022_2025.tsv
 eTable 3	Heat watches	scripts/pipeline/outreach.py	results/tables/nws_watch_summary.tsv; data/nws/heldout_2025/nws_weekly_population.tsv; results/tables/paired_panel_2022_2025.tsv
@@ -11,3 +11,5 @@ eTable 3	W92 exclusion	scripts/pipeline/regional_analysis.py	results/tables/w92_
 Supplementary Note 1	2025 first notices and counterfactual cutoff	https://mesonet.agron.iastate.edu/vtec/	docs/provenance/con_first_vtec_verification.tsv; docs/provenance/nws_cutoff_audit.txt
 eTable 5	Episode starts and selected weeks by region and season	scripts/pipeline/outreach_comparison.py	results/tables/outreach_rule_summary.tsv
 Results	Reasons for missed starts and use of capacity	scripts/pipeline/outreach_comparison.py	results/tables/outreach_rule_decisions.tsv; results/tables/outreach_missed_starts.tsv
+eTable 3	Three rules by region	scripts/pipeline/outreach_sensitivity.py	results/tables/threshold_summary.tsv
+eTable 4	Three rules by seasonal limit, calibration target and tie treatment	scripts/pipeline/outreach_sensitivity.py	results/tables/threshold_summary.tsv; results/tables/threshold_pairs.tsv; results/tables/threshold_decisions.tsv

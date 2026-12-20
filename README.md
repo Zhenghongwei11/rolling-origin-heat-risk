@@ -1,47 +1,26 @@
-# Weekly heat mortality and outreach in the U.S. South and West
+# Weekly heat outreach for older adults in the U.S. South and West
 
-How should a health department choose weeks for additional outreach to older adults when heat alerts are frequent and staff time is limited? This study compares three ways to prioritize weeks in the U.S. Census South and contiguous West. All three use National Weather Service alerts. Two also use a forecast temperature anomaly or a forecast-based mortality score.
+When an agency can mobilize only a few times each summer, which weeks should it choose? This retrospective analysis compares three scores based on heat alert reach, forecast temperature and predicted mortality with a simpler policy of taking the first warnings of the season. Each policy faces the same limit per region and season.
 
-Across 176 region-weeks in 2022–2025, alerts covered 12 of 14 high-mortality episode starts. Each entry gives **episode starts captured / weeks selected**. Each region has its own seasonal limit.
+The calendar starts at Sunday midnight in each populated block's time zone. Alert information is fixed at 21:00 UTC Saturday. The local calendar and first-warning comparison were examined after outcomes were available. The [earlier analysis](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/tree/v1.4.0) used UTC weeks.
 
-| Seasonal cap | Alerts alone | Alerts + temperature | Alerts + mortality |
-| --- | --- | --- | --- |
-| Three weeks | 6 / 19 | 6 / 18 | 8 / 20 |
-| Two weeks | 6 / 14 | 3 / 10 | 6 / 13 |
+## Reproduce the results
 
-The original two-rule analysis held out 2025. The exploratory comparison with temperature was developed after the 2025 outcomes were known. Differences in weeks selected matter when interpreting the number of starts captured.
+Use Python 3.13 in a virtual environment. From the repository root run
 
-When thresholds were calibrated for five weeks per prior season with a hard limit of three, all three rules selected 24 weeks. The mortality rule captured nine starts and selected eight lower-mortality weeks. Alerts alone captured eight starts and selected six lower-mortality weeks. This post hoc comparison concerns the timing of simulated outreach. It cannot establish that outreach prevents deaths.
+~~~sh
+python3 -m pip install -r requirements.txt
+python3 reproduce.py
+~~~
 
-## Reproduce the analysis
+After installation this runs offline. It verifies checksums, fits the regional models anew, applies each policy in chronological order, checks all 11 tabular outputs against the reference results and draws Figures 1 and 2 in EPS and PNG. Results go to run/ by default. To use a different destination, pass --output followed by the directory name.
 
-From the repository root, using Python 3.13:
+## Data and methods
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python reproduce.py --output run
-```
+- [Data sources and eligibility](docs/data_sources.tsv) and [input checksums](docs/DATA_MANIFEST.tsv)
+- [Data preparation](docs/inputs.md) and [decision rules](docs/decision_rules.md)
+- [Table sources](docs/output_sources.tsv) and [figure sources](docs/FIGURE_PROVENANCE.tsv)
 
-The script refits the mortality models, compares the three outreach rules, checks 18 result tables, and generates both figures in PNG, PDF, TIFF and EPS formats. It uses the aggregated mortality, temperature, and alert inputs in [data](data/). It runs offline once the dependencies are installed. Suppressed mortality counts are represented by a suppression flag and a blank count.
+The reproducible analysis begins with regional weekly counts, temperatures and alert coverage. Reconstructing coverage from original bulletins and Census blocks requires additional source files. CDC WONDER use and suppression conditions apply to mortality data. Suppressed cells are blank. The software license applies to code.
 
-- [Analysis code](scripts/pipeline/) and [figure code](scripts/figures/)
-- [Result tables](results/tables/) and [figures](results/figures/)
-- [Data sources](docs/data_sources.tsv), [decision rules](docs/decision_rules.md), [input checksums](docs/DATA_MANIFEST.tsv), [table sources](docs/output_sources.tsv), and [figure sources](docs/FIGURE_PROVENANCE.tsv)
-
-## Outreach results
-
-The [summary](results/tables/outreach_rule_summary.tsv) gives the totals by region and period. The [weekly decisions](results/tables/outreach_rule_decisions.tsv) show how each rule applied its threshold and cap. The [paired comparisons](results/tables/outreach_rule_pairs.tsv) show which weeks and starts the rules shared. The [missed starts](results/tables/outreach_missed_starts.tsv) identify the reasons each rule passed over an episode start. The [threshold analysis](results/tables/threshold_summary.tsv) varies the seasonal limit, treatment of ties and calibration target. The [weekly ledger](results/tables/threshold_decisions.tsv) and [paired starts](results/tables/threshold_pairs.tsv) show how these choices affect timing and selections.
-
-## Archive contents
-
-The release includes the analysis code, aggregate inputs, provenance records, tabulated results and two figure previews. Restricted source exports, individual records, submission files and credentials are excluded. The release ZIP and its SHA-256 checksum are available under [Releases](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases).
-
-## Archived versions
-
-Version 1.4.0 adds three-rule sensitivity analyses and figures. It uses consistent numerical precision for a tied population share in the six-week analysis, as described in [Decision rules](docs/decision_rules.md). The two- and three-week primary comparison data are unchanged.
-
-[Version 1.3.0](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.3.0) introduced the three-rule comparison ([Zenodo DOI 10.5281/zenodo.25142934](https://doi.org/10.5281/zenodo.25142934)).
-
-The [v1.2.0 release](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.2.0) contains the original two-rule regional analysis ([Zenodo DOI 10.5281/zenodo.24648653](https://doi.org/10.5281/zenodo.24648653)). The [v1.1.0 release](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.1.0) contains the national weekly benchmark and its validation materials. The [v1.0.5 release](https://github.com/Zhenghongwei11/rolling-origin-heat-risk/releases/tag/v1.0.5) contains the earlier rolling-origin analysis.
+The evaluation spans weeks 18–39 of 2022–2025. The 2021 season provides initial calibration. Counts for 2025 are provisional. A selected week represents a simulated decision. The data do not measure services delivered or deaths prevented.

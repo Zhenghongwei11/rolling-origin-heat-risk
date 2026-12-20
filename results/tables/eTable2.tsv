@@ -1,0 +1,15 @@
+Region	Year	Week	Deaths	Threshold	Reach	Reach rule	Temp.	Mortality	First warnings
+South	2022	24	36	10	26.5%	Yes	Yes	Yes	Yes
+South	2023	25	31	10	18.9%	Yes	Yes	Yes	Yes
+South	2024	27	25	17	41.8%	Yes	Yes	Yes	Yes
+South	2024	31	19	17	0%	—	—	—	—
+South	2024	33	17	17	0%	—	—	—	—
+South	2025	26	46	19	7.3%	—	Yes	Yes	Yes
+South	2025	30	23	19	15.6%	Yes	Yes	Yes	Yes
+West	2022	24	26	20	12.1%	—	—	—	Yes
+West	2022	28	40	20	7.1%	—	—	Yes	Yes
+West	2022	35	21	20	0%	—	—	—	—
+West	2023	27	25	23	35.7%	Yes	Yes	Yes	Yes
+West	2024	26	43	28	27.9%	Yes	Yes	Yes	Yes
+West	2025	27	38	33	13.3%	—	—	Yes	Yes
+West	2025	32	43	33	9.4%	—	—	—	—

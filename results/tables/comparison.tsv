@@ -1,0 +1,121 @@
+model	window	cap	target	inclusive	rule	starts	high	selected	captured	continuing	lower	unique	lost	p_vs_reach	miss_with_room
+base	local	1	1	False	reach	14	54	8	4	3	1	0	0	1.0	7.0
+base	local	1	1	False	temperature	14	54	4	2	2	0	0	2	0.5	9.0
+base	local	1	1	False	mortality	14	54	7	4	3	0	1	1	1.0	7.0
+base	local	1	1	False	early_warning	14	54	8	4	0	4	2	2	1.0	
+base	local	2	2	False	reach	14	54	11	4	6	1	0	0	1.0	7.0
+base	local	2	2	False	temperature	14	54	12	5	6	1	1	0	1.0	6.0
+base	local	2	2	False	mortality	14	54	14	7	6	1	3	0	0.25	4.0
+base	local	2	2	False	early_warning	14	54	16	8	2	6	5	1	0.21875	
+base	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+base	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+base	local	3	3	False	mortality	14	54	23	9	11	3	3	0	0.25	1.0
+base	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+base	local	4	4	False	reach	14	54	28	7	15	6	0	0	1.0	4.0
+base	local	4	4	False	temperature	14	54	28	7	15	6	0	0	1.0	4.0
+base	local	4	4	False	mortality	14	54	30	9	15	6	2	0	0.5	1.0
+base	local	4	4	False	early_warning	14	54	31	10	13	8	3	0	0.25	
+base	local	5	5	False	reach	14	54	36	7	20	9	0	0	1.0	4.0
+base	local	5	5	False	temperature	14	54	34	8	16	10	1	0	1.0	3.0
+base	local	5	5	False	mortality	14	54	36	10	17	9	3	0	0.25	1.0
+base	local	5	5	False	early_warning	14	54	36	11	17	8	4	0	0.125	
+base	local	6	6	False	reach	14	54	41	8	22	11	0	0	1.0	3.0
+base	local	6	6	False	temperature	14	54	41	9	18	14	1	0	1.0	2.0
+base	local	6	6	False	mortality	14	54	46	10	22	14	2	0	0.5	1.0
+base	local	6	6	False	early_warning	14	54	41	11	21	9	3	0	0.25	
+base	original	1	1	False	reach	14	54	8	3	4	1	0	0	1.0	8.0
+base	original	1	1	False	temperature	14	54	4	1	3	0	0	2	0.5	11.0
+base	original	1	1	False	mortality	14	54	7	4	3	0	2	1	1.0	7.0
+base	original	1	1	False	early_warning	14	54	8	4	0	4	2	1	1.0	
+base	original	2	2	False	reach	14	54	14	6	6	2	0	0	1.0	6.0
+base	original	2	2	False	temperature	14	54	10	3	7	0	0	3	0.25	9.0
+base	original	2	2	False	mortality	14	54	13	6	6	1	1	1	1.0	5.0
+base	original	2	2	False	early_warning	14	54	16	7	2	7	3	2	1.0	
+base	original	3	3	False	reach	14	54	19	6	10	3	0	0	1.0	6.0
+base	original	3	3	False	temperature	14	54	18	6	10	2	1	1	1.0	6.0
+base	original	3	3	False	mortality	14	54	20	8	11	1	3	1	0.625	4.0
+base	original	3	3	False	early_warning	14	54	24	9	7	8	3	0	0.25	
+base	original	4	4	False	reach	14	54	26	7	15	4	0	0	1.0	5.0
+base	original	4	4	False	temperature	14	54	26	7	13	6	1	1	1.0	5.0
+base	original	4	4	False	mortality	14	54	30	9	15	6	3	1	0.625	2.0
+base	original	4	4	False	early_warning	14	54	31	10	12	9	3	0	0.25	
+base	original	5	5	False	reach	14	54	35	8	18	9	0	0	1.0	4.0
+base	original	5	5	False	temperature	14	54	34	8	13	13	0	0	1.0	4.0
+base	original	5	5	False	mortality	14	54	37	10	17	10	3	1	0.625	2.0
+base	original	5	5	False	early_warning	14	54	37	10	16	11	2	0	0.5	
+base	original	6	6	False	reach	14	54	44	8	20	16	0	0	1.0	4.0
+base	original	6	6	False	temperature	14	54	41	9	17	15	1	0	1.0	3.0
+base	original	6	6	False	mortality	14	54	47	11	22	14	3	0	0.25	1.0
+base	original	6	6	False	early_warning	14	54	43	11	20	12	3	0	0.25	
+base	local	3	4	False	reach	14	54	23	7	11	5	0	0	1.0	4.0
+base	local	3	4	False	temperature	14	54	22	7	11	4	0	0	1.0	4.0
+base	local	3	4	False	mortality	14	54	24	9	9	6	2	0	0.5	1.0
+base	local	3	4	False	early_warning	14	54	24	10	8	6	3	0	0.25	
+base	local	3	5	False	reach	14	54	24	7	11	6	0	0	1.0	3.0
+base	local	3	5	False	temperature	14	54	23	8	8	7	1	0	1.0	2.0
+base	local	3	5	False	mortality	14	54	24	9	7	8	2	0	0.5	1.0
+base	local	3	5	False	early_warning	14	54	24	10	8	6	3	0	0.25	
+base	original	3	4	False	reach	14	54	21	7	11	3	0	0	1.0	5.0
+base	original	3	4	False	temperature	14	54	22	7	10	5	1	1	1.0	5.0
+base	original	3	4	False	mortality	14	54	24	9	9	6	3	1	0.625	2.0
+base	original	3	4	False	early_warning	14	54	24	9	7	8	2	0	0.5	
+base	original	3	5	False	reach	14	54	24	8	10	6	0	0	1.0	3.0
+base	original	3	5	False	temperature	14	54	24	7	8	9	0	1	1.0	3.0
+base	original	3	5	False	mortality	14	54	24	9	7	8	2	1	1.0	1.0
+base	original	3	5	False	early_warning	14	54	24	9	7	8	1	0	1.0	
+base	local	2	2	True	reach	14	54	11	4	6	1	0	0	1.0	7.0
+base	local	2	2	True	temperature	14	54	12	5	6	1	1	0	1.0	6.0
+base	local	2	2	True	mortality	14	54	14	7	6	1	3	0	0.25	4.0
+base	local	2	2	True	early_warning	14	54	16	8	2	6	5	1	0.21875	
+base	local	3	3	True	reach	14	54	22	6	11	5	0	0	1.0	5.0
+base	local	3	3	True	temperature	14	54	22	7	9	6	1	0	1.0	4.0
+base	local	3	3	True	mortality	14	54	24	9	11	4	3	0	0.25	1.0
+base	local	3	3	True	early_warning	14	54	24	10	8	6	4	0	0.125	
+base	original	2	2	True	reach	14	54	14	6	6	2	0	0	1.0	6.0
+base	original	2	2	True	temperature	14	54	10	3	7	0	0	3	0.25	9.0
+base	original	2	2	True	mortality	14	54	13	7	5	1	2	1	1.0	4.0
+base	original	2	2	True	early_warning	14	54	16	7	2	7	3	2	1.0	
+base	original	3	3	True	reach	14	54	19	6	10	3	0	0	1.0	6.0
+base	original	3	3	True	temperature	14	54	18	6	10	2	1	1	1.0	6.0
+base	original	3	3	True	mortality	14	54	22	9	12	1	4	1	0.375	3.0
+base	original	3	3	True	early_warning	14	54	24	9	7	8	3	0	0.25	
+no_trend	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+no_trend	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+no_trend	local	3	3	False	mortality	14	54	18	7	10	1	1	0	1.0	4.0
+no_trend	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+nb	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+nb	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+nb	local	3	3	False	mortality	14	54	22	8	12	2	2	0	0.5	3.0
+nb	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+nb_no_trend	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+nb_no_trend	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+nb_no_trend	local	3	3	False	mortality	14	54	18	7	10	1	1	0	1.0	4.0
+nb_no_trend	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+lambda0	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+lambda0	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+lambda0	local	3	3	False	mortality	14	54	23	9	11	3	3	0	0.25	1.0
+lambda0	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+lambda0.1	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+lambda0.1	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+lambda0.1	local	3	3	False	mortality	14	54	23	9	11	3	3	0	0.25	1.0
+lambda0.1	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+lambda10	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+lambda10	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+lambda10	local	3	3	False	mortality	14	54	23	9	11	3	3	0	0.25	1.0
+lambda10	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+w92_low	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+w92_low	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+w92_low	local	3	3	False	mortality	14	54	23	9	12	2	3	0	0.25	2.0
+w92_low	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+w92_high	local	3	3	False	reach	14	54	22	6	11	5	0	0	1.0	5.0
+w92_high	local	3	3	False	temperature	14	54	20	7	9	4	1	0	1.0	4.0
+w92_high	local	3	3	False	mortality	14	54	23	9	11	3	3	0	0.25	1.0
+w92_high	local	3	3	False	early_warning	14	54	24	10	8	6	4	0	0.125	
+inverted_cdf	local	3	3	False	reach	14	58	22	6	13	3	0	0	1.0	5.0
+inverted_cdf	local	3	3	False	temperature	14	58	20	7	11	2	1	0	1.0	4.0
+inverted_cdf	local	3	3	False	mortality	14	58	23	9	14	0	3	0	0.25	2.0
+inverted_cdf	local	3	3	False	early_warning	14	58	24	10	9	5	4	0	0.125	
+p95	local	3	3	False	reach	11	38	22	5	8	9	0	0	1.0	4.0
+p95	local	3	3	False	temperature	11	38	20	6	7	7	1	0	1.0	3.0
+p95	local	3	3	False	mortality	11	38	23	8	7	8	3	0	0.25	1.0
+p95	local	3	3	False	early_warning	11	38	24	8	6	10	4	1	0.375	

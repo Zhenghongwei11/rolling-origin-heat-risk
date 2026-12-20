@@ -1,7 +1,7 @@
 {
   "title": "Weekly heat mortality and outreach in the U.S. South and West",
   "upload_type": "software",
-  "description": "Code, aggregate inputs, and results for a retrospective study of weekly heat outreach to adults aged 65 or older in the U.S. South and West during 2022–2025. The analysis compares rules based on heat alerts alone and in combination with a forecast temperature anomaly or a mortality score. The threshold analyses examine how seasonal capacity, tied scores and alternative calibration targets affect the number and timing of selected weeks.",
+  "description": "Code, aggregate data, tables and figures for a retrospective study of weekly heat outreach to adults aged 65 or older in the U.S. South and contiguous West, 2022\u20132025. We compare three ranking rules with a chronological warning benchmark under seasonal limits. The analysis uses local calendar weeks and examines sensitivity to UTC boundaries, tied scores, calibration targets and mortality model specifications.",
   "creators": [
     {
       "name": "Zheng, Hongwei",
@@ -15,5 +15,6 @@
     "rolling-origin evaluation",
     "environmental epidemiology",
     "public health"
-  ]
+  ],
+  "version": "1.5.0"
 }
